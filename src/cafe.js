@@ -1,0 +1,81 @@
+(()=>{
+const $=id=>document.getElementById('c-'+id),all=s=>document.querySelectorAll(s);
+const ctx=$('cafeart').getContext('2d');ctx.scale(2,2);
+function rect(x,y,w,h,c,r=0){ctx.fillStyle=c;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill()}
+function oval(x,y,w,h,c,angle=0){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,w,h,angle,0,Math.PI*2);ctx.fill()}
+function poly(p,c){ctx.beginPath();p.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();ctx.fillStyle=c;ctx.fill()}
+function line(p,c,w){ctx.beginPath();p.forEach(([x,y])=>ctx.lineTo(x,y));ctx.lineWidth=w;ctx.lineCap='round';ctx.strokeStyle=c;ctx.stroke()}
+function grad(y,h,a,b){let g=ctx.createLinearGradient(0,y,0,h);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+rect(0,0,600,360,grad(0,350,'#182d55','#365995'));rect(96,-15,461,258,'#0e213f',9);rect(107,0,439,230,grad(0,220,'#2450a3','#98dafa'));
+oval(427,72,39,39,'#d8f3ff');for(let j=0;j<38;j++)oval(110+j*31%430,10+j*47%109,j%3?1:2,1.3,'#d7f4ff');
+poly([[107,151],[159,113],[191,137],[284,64],[378,143],[458,117],[546,160],[546,230],[107,230]],'#4879b3');poly([[238,100],[284,64],[330,103],[302,91],[294,98],[277,88],[269,98],[263,93]],'#e0f4ff');
+for(let j=0;j<17;j++){let x=107+26*j,y=134+j*29%55;rect(x,y,23,230-y,j%2?'#305584':'#253f71');for(let k=0;k<7;k++)if(y+k*11<220)rect(x+4+(k%2)*8,y+6+k*11,5,4,k%3?'#88b7ef':'#ecfaff')}
+for(let x of [204,387])rect(x,0,9,231,'#172f51');rect(107,116,439,7,'#172f51');rect(79,227,492,14,'#132745',4);rect(0,251,600,109,grad(251,360,'#5783b3','#2b4c7a'));for(let j=0;j<6;j++)line([[0,266+j*20],[600,258+j*20]],'#25436e55',2);
+line([[58,0],[58,44]],'#111e39',4);oval(58,77,39,9,'#b5e8ff');poly([[15,76],[39,39],[77,39],[101,76]],'#0e2242');oval(58,79,24,5,'#f1ffff');
+for(let j=0;j<9;j++){let a=(j-4)*.31;oval(65+Math.sin(a)*35,210-Math.cos(a)*49,13,39,j%2?'#4ca1b2':'#28768e',a)}
+poly([[30,206],[101,206],[90,266],[41,266]],'#92c4f0');rect(26,202,78,12,'#c6e5ff',4);
+oval(490,268,92,13,'#0a1e4355');ctx.beginPath();ctx.moveTo(499,253);ctx.bezierCurveTo(574,297,594,225,563,207);ctx.strokeStyle='#111f3a';ctx.lineWidth=19;ctx.stroke();oval(488,213,54,62,'#142744');oval(478,224,30,40,'#bccfeb');poly([[420,158],[417,87],[459,119],[490,115],[530,86],[528,163]],'#182b4c');oval(474,151,58,48,'#1a3053');for(let x of [449,499]){oval(x,154,8,10,'#a9e6ff');oval(x,154,3,8,'#071836');oval(x-2,150,2,2,'white');oval(x,265,19,9,'#b0c9e9')}poly([[468,167],[480,167],[474,173]],'#ecaec3');for(let f of [-1,1])for(let j=0;j<3;j++)line([[474+f*35,170+j*5],[474+f*72,163+j*11]],'#cbe7ff',1.4);
+for(let [dy,c] of [[10,'#102d59'],[5,'#d6edff'],[0,'#2856a7']])poly([[77,272+dy],[218,258+dy],[244,307+dy],[101,327+dy]],c);line([[92,273],[114,323]],'#8db7f1',3);
+oval(301,280,65,16,'#cfeaff');oval(301,279,51,11,'#719bc6');oval(349,246,22,20,'#d0edff');oval(349,246,14,12,'#5278a2');rect(254,219,91,61,'#ceeaff',[2,2,28,28]);oval(299,219,46,13,'#effaff');oval(299,220,40,10,'#4d3540');oval(298,219,22,6,'#bc9587');oval(298,219,17,4,'#674554');
+oval(411,328,42,7,'#1b365c88');oval(399,301,23,27,'#de617a',-.3);oval(420,302,22,26,'#c84e70',.3);line([[410,282],[405,266]],'#252445',4);oval(419,271,14,6,'#52b59f',-.5);
+const data=[['猫','ねこ · neko','Gato','猫は窓のそばにいます。','O gato está perto da janela.',79,33,"kotoba_100_v124_46"],['本','ほん · hon','Livro','本を読んでいます。','Estou lendo um livro.',27,81,"kotoba_100_v124_3"],['コーヒー','kōhī','Café','コーヒーを飲みます。','Tomo café.',50,69,"kotoba_v189_77"],['りんご','ringo','Maçã','りんごを食べます。','Como uma maçã.',69,84,"kotoba_100_v124_12"],['窓','まど · mado','Janela','窓を開けます。','Abro a janela.',43,19,"kotoba_100_v124_19"],['植物','しょくぶつ · shokubutsu','Planta','植物に水をあげます。','Rego a planta.',11,51,"kotoba_v228_52"]];
+let i=0,quiz=false,turn=0,score=0,locked=false;
+const el=id=>document.getElementById(id);
+const daily=()=>words.length?words[Math.floor(Date.now()/86400000)%words.length]:null;
+function mark(btn,w){
+ btn.disabled=!w;btn.textContent=w?.fav?'♥':'♡';
+ btn.setAttribute('aria-pressed',String(!!w?.fav));
+ btn.setAttribute('aria-label',!w?'Ficha indisponível':(w.fav?'Remover dos favoritos: ':'Favoritar: ')+w.jp);
+}
+async function toggle(w){
+ if(!w||!loaded)return;
+ await Store.applyChanges({['f:'+w.id]:!Store.records()['f:'+w.id]?.v});
+}
+window.refreshCafe=()=>{
+ const w=daily(),f=words.filter(x=>x.fav).length;
+ el('total').textContent=words.length.toLocaleString('pt-BR')+' palavras';
+ el('num').textContent=f+(f===1?' palavra salva':' palavras salvas');
+ el('dailyCard').hidden=!w;
+ if(w){
+ const card=el('dailyCard'),sub=card.querySelectorAll('small');
+ card.querySelector('b').textContent=Array.from(w.jp)[0];sub[0].textContent=w.level;
+ card.querySelector('strong').textContent=w.jp;sub[1].textContent=[w.kana,w.romaji].filter(Boolean).join(' · ');
+ card.querySelector('div').lastChild.textContent=w.pt;
+ }
+ mark(el('daily'),w);mark($('love'),wordById.get(data[i][7]));
+};
+el('dailyCard').hidden=true;
+el('daily').onclick=()=>toggle(daily());
+el('sound').onclick=()=>{if(daily())speak(daily().jp)};
+$('love').onclick=()=>toggle(wordById.get(data[i][7]));
+$('listen').onclick=()=>speak(data[i][0]);
+$('pins').innerHTML=data.map((w,j)=>'<button data-pin="'+j+'" style="left:'+w[5]+'%;top:'+w[6]+'%"><span>+</span></button>').join('');
+function scene(){
+ const w=data[i];locked=false;
+ all('[data-pin]').forEach((b,j)=>{b.classList.toggle('sel',i===j);b.disabled=quiz;b.setAttribute('aria-label',quiz?'Objeto '+(j+1):data[j][2]);b.firstChild.textContent=j===i?'•':'+'});
+ $('jp').textContent=w[0];$('kana').textContent=w[1];$('meaning').textContent=w[2];
+ $('example').innerHTML=w[3]+'<small>'+w[4]+'</small>';
+ $('position').textContent=(i+1)+' de 6';
+ for(const k of ['meaning','example','move','love'])$(k).hidden=quiz;
+ $('toggle').textContent=quiz?'Sair do quiz':'Iniciar quiz';
+ $('feedback').textContent=quiz?'Questão '+(turn+1)+' de 6 · Qual é a tradução?':'';
+ $('advance').hidden=true;
+ const options=[i,(i+1)%6,(i+4)%6];
+ options.unshift(...options.splice(Math.floor(Math.random()*3)));
+ $('answers').innerHTML=quiz?options.map(j=>'<button data-pick="'+j+'">'+data[j][2]+'</button>').join(''):'';
+ mark($('love'),wordById.get(w[7]));
+}
+$('pins').onclick=e=>{const b=e.target.closest('[data-pin]');if(b&&!quiz){i=Number(b.dataset.pin);scene()}};
+$('answers').onclick=e=>{
+ const b=e.target.closest('[data-pick]');if(!b||locked||!quiz)return;
+ locked=true;const ok=Number(b.dataset.pick)===i;if(ok)score++;
+ $('feedback').textContent=(ok?'Acertou! ':data[i][0]+' significa '+data[i][2].toLowerCase()+'. ')+(turn===5?'Resultado: '+score+' de 6.':'');
+ $('example').hidden=false;$('advance').hidden=false;
+ $('advance').textContent=turn===5?'Voltar ao café':'Próxima palavra →';
+ all('[data-pick]').forEach(x=>{x.disabled=true;if(Number(x.dataset.pick)===i)x.style.outline='2px solid var(--bluek)'});
+};
+$('toggle').onclick=()=>{quiz=!quiz;turn=score=0;scene()};
+$('prev').onclick=()=>{i=(i+5)%6;scene()};$('next').onclick=()=>{i=(i+1)%6;scene()};
+$('advance').onclick=()=>{if(turn===5)quiz=false;else{turn++;i=(i+1)%6}scene()};
+scene();
+})();

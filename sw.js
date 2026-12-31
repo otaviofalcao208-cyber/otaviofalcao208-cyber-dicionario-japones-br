@@ -1,98 +1,44 @@
-// Kotoba v200 (teste): carregamento mais leve e cache de recursos estáticos.
-const CACHE = "kotoba-offline-v201-main-interativo-01";
-const CORE = [
-  "./src/interativo/player.html", "./index.html", "./pratica.html", "./layout-compartilhado.css",
-  "./kanji-dados.js", "./tracos.js",
-  "./manifest.webmanifest", "./icones.js",
-  "./palavras-v196.js", "./palavras-v197.js",
-  "./palavras-v198.js", "./palavras-v199.js"
+/* Kotoba v258 — versioned, transactionally prepared offline bundle.
+   No HTML rewriting or automatic dictionary mutation. */
+const CACHE='kotoba-offline-v259-60919b1a4e04';
+const ROOT=new URL('./',self.location.href);
+const CORE=[
+ './src/interativo/player.html','./index.html','./pratica.html','./manifest.webmanifest',
+ './src/android-bridge.js','./src/theme.css','./src/practice.css','./src/model.js','./src/store.js',
+ './src/app.js','./src/backup.js','./src/cafe.js','./src/blue.css','./src/copy.js','./src/nav.js','./src/sync.js','./src/offline.js','./src/practice.js',
+ './data/catalog-v258.json','./jlpt-niveis-v111.json','./kanji-dados.js','./tracos.js','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'
 ];
-const WORD_SCRIPTS = [196, 197, 198, 199];
-
-self.addEventListener("install", event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE);
-    // Preservar os recursos essenciais para o modo offline.
-    await Promise.allSettled(CORE.map(async path => {
-      const response = await fetch(new Request(path, {cache: "reload"}));
-      if (response.ok) await cache.put(path, response);
-    }));
-    await self.skipWaiting();
-  })());
+const coreUrls=new Set(CORE.map(p=>new URL(p,ROOT).href));
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ try{
+  // A partial network failure must not activate an incomplete version.
+  await cache.addAll(CORE.map(path=>new Request(new URL(path,ROOT),{cache:'reload'})));
+ }catch(error){await caches.delete(CACHE);throw error}
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('kotoba-offline-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();
+})()));
+self.addEventListener('message',event=>{
+ if(event.data?.type==='SKIP_WAITING')self.skipWaiting();
+ if(event.data?.type==='OFFLINE_STATUS')event.waitUntil((async()=>{const c=await caches.open(CACHE);const ok=(await Promise.all(CORE.map(x=>c.match(new URL(x,ROOT))))).every(Boolean);event.ports[0]?.postMessage({ok,cache:CACHE})})());
 });
-
-self.addEventListener("activate", event => {
-  event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k.startsWith("kotoba-offline-") && k !== CACHE)
-      .map(k => caches.delete(k)));
-    await self.clients.claim();
-  })());
-});
-
-function addWordScripts(html) {
-  if (!html.includes("</body>")) return html;
-  const missing = WORD_SCRIPTS.filter(version =>
-    !html.includes("palavras-v" + version + ".js")
-  );
-  if (!missing.length) return html;
-  const tags = missing.map(version =>
-    '<script src="./palavras-v' + version + '.js?v=' + version + '"></script>'
-  ).join("");
-  return html.replace("</body>", tags + "</body>");
-}
-
-self.addEventListener("fetch", event => {
-  const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-
-  const url = new URL(request.url);
-  const isNavigation = request.mode === "navigate";
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE);
-    if (isNavigation) {
-      let response;
-      try {
-        response = await fetch(new Request(request, {cache: "no-store"}));
-        if (response.ok) event.waitUntil(cache.put(request, response.clone()));
-      } catch (_) {}
-      if (!response || !response.ok) {
-        response = await cache.match(request, {ignoreSearch: true})
-          || await cache.match("./index.html");
-      }
-      if (!response) return Response.error();
-      if (url.pathname.endsWith("/") || url.pathname.endsWith("/index.html")) {
-        const html = await response.text();
-        return new Response(addWordScripts(html), {
-          status: 200,
-          headers: {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store"}
-        });
-      }
-      return response;
-    }
-
-    // Arquivos do dicionario: rede primeiro para nao servir versoes antigas.
-    const isDictionaryScript = /\/palavras(?:-extras|-cotidiano|-v|\.)/.test(url.pathname);
-    if (isDictionaryScript) {
-      try {
-        const response = await fetch(new Request(request, {cache: "no-store"}));
-        if (response.ok) {
-          event.waitUntil(cache.put(request, response.clone()));
-          return response;
-        }
-      } catch (_) {}
-      return await cache.match(request) || Response.error();
-    }
-    const cached = await cache.match(request);
-    if (cached) return cached;
-    try {
-      const response = await fetch(request);
-      if (response.ok && response.type === "basic") {
-        event.waitUntil(cache.put(request, response.clone()));
-      }
-      return response;
-    } catch (_) {
-      return Response.error();
-    }
-  })());
+self.addEventListener('fetch',event=>{
+ const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);
+ if(url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;
+ event.respondWith((async()=>{
+  const cache=await caches.open(CACHE);
+  const clean=new URL(url.href);clean.search='';clean.hash='';
+  if(req.mode==='navigate'){
+   if(clean.href===new URL('./src/interativo/player.html',ROOT).href)return await cache.match(clean)||await fetch(req);
+   const page=clean.pathname.endsWith('/pratica.html')?new URL('./pratica.html',ROOT):new URL('./index.html',ROOT);
+   // HTML and its JS are an atomic version. The worker updates independently.
+   if(clean.pathname===ROOT.pathname||coreUrls.has(clean.href))return await cache.match(page)||await fetch(req);
+   try{return await fetch(req)}catch{return await cache.match(page)||Response.error()}
+  }
+  if(/\/src\/interativo\/\d+\.mp4$/.test(clean.pathname)){const hit=await cache.match(clean);if(hit)return hit}
+  if(coreUrls.has(clean.href))return await cache.match(clean)||await fetch(req);
+  // Optional large dictionaries/resources: network first, cache only successful data.
+  try{const response=await fetch(req);if(response.ok&&response.type==='basic'&&/\.(json|jsonx|js|css|png|mp4)$/.test(url.pathname)&&!url.pathname.endsWith('/sw.js')){const clone=response.clone();event.waitUntil(cache.put(req,clone).catch(()=>{}))}return response}catch{return await cache.match(req)||Response.error()}
+ })());
 });
