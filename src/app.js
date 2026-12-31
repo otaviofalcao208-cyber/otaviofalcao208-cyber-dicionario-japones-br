@@ -230,9 +230,512 @@ function kotobaInferExampleKana(japanese){
  }
  return resolve(0)||"";
 }
-function kotobaExampleKana(w,japanese,parts){
- const existing=String(w.exampleHiragana||parts[1]||"").trim();
- return existing;
+// Match both the original sentence and its old reading. Never edit user records.
+const legacyExamples=new Map(Object.entries({
+ "交通系ICカードを改札で使います。": [
+  "こうつうけいあいしーかーどをかいさつでつかいます。",
+  "こうつうけいICカードをかいさつでつかいます。"
+ ],
+ "棚に調味料を並べました。": [
+  "りょうりにあうちょうみりょうをえらびます。",
+  "たなにちょうみりょうをならべました。"
+ ],
+ "スープに香辛料を加えました。": [
+  "このりょうりにはこうしんりょうがはいっています。",
+  "スープにこうしんりょうをくわえました。"
+ ],
+ "お玉でスープをよそいました。": [
+  "おたまでスープをすくいます。",
+  "おたまでスープをよそいました。"
+ ],
+ "水が沸騰したら麺を入れます。": [
+  "みずがふっとうしたらひをよわめます。",
+  "みずがふっとうしたらめんをいれます。"
+ ],
+ "卵を中火で焼きます。": [
+  "やさいをちゅうびでいためます。",
+  "たまごをちゅうびでやきます。"
+ ],
+ "肉を強火で焼きました。": [
+  "さいしょはつよびでなべをあたためます。",
+  "にくをつよびでやきました。"
+ ],
+ "夕食の下ごしらえを済ませました。": [
+  "ゆうしょくのしたごしらえをします。",
+  "ゆうしょくのしたごしらえをすませました。"
+ ],
+ "昼食を持ち帰りで注文しました。": [
+  "このりょうりをもちかえりでおねがいします。",
+  "ちゅうしょくをもちかえりでちゅうもんしました。"
+ ],
+ "友達と食べ放題の店に行きました。": [
+  "このみせはやさいがたべほうだいです。",
+  "ともだちとたべほうだいのみせにいきました。"
+ ],
+ "このコースには飲み放題が付いています。": [
+  "このコースにはのみほうだいがあります。",
+  "このコースにはのみほうだいがついています。"
+ ],
+ "このパンは食感が軽いです。": [
+  "このパンはやわらかいしょっかんです。",
+  "このパンはしょっかんがかるいです。"
+ ],
+ "窓側に空席を見つけました。": [
+  "でんしゃにくうせきがありました。",
+  "まどがわにくうせきをみつけました。"
+ ],
+ "台風で電車が運休になりました。": [
+  "ゆきのためバスがうんきゅうしました。",
+  "たいふうででんしゃがうんきゅうになりました。"
+ ],
+ "道で落とし物を拾いました。": [
+  "おとしものをえきにとどけました。",
+  "みちでおとしものをひろいました。"
+ ],
+ "道順を教えてください。": [
+  "えきまでのみちじゅんをききました。",
+  "みちじゅんをおしえてください。"
+ ],
+ "公園を通る近道を見つけました。": [
+  "こうえんをとおるとちかみちです。",
+  "こうえんをとおるちかみちをみつけました。"
+ ],
+ "工事中なので遠回りしました。": [
+  "こうじちゅうなのでとおまわりします。",
+  "こうじちゅうなのでとおまわりしました。"
+ ],
+ "信号待ちの間に時計を見ました。": [
+  "しんごうまちのあいだにとけいをみます。",
+  "しんごうまちのあいだにとけいをみました。"
+ ],
+ "カフェのWi-Fiを使いました。": [
+  "カフェのワイファイをつかいました。",
+  "カフェのWi-Fiをつかいました。"
+ ],
+ "Bluetoothでイヤホンをつなぎました。": [
+  "ブルートゥースでイヤホンをつなぎました。",
+  "Bluetoothでイヤホンをつなぎました。"
+ ],
+ "家のWi-Fiは自動接続にしています。": [
+  "いえのワイファイはじどうせつぞくにしています。",
+  "いえのWi-Fiはじどうせつぞくにしています。"
+ ],
+ "Tシャツをあついひにきます。": [
+  "てぃーしゃつをあついひにきます。",
+  "Tシャツをあついひにきます。"
+ ],
+ "旅行の写真で国を見ました。": [
+  "りょこうしゃしんくにみました。",
+  "りょこうのしゃしんでくにをみました。"
+ ],
+ "地図でドイツの場所を調べました。": [
+  "ちずばしょしらべました。",
+  "ちずでドイツのばしょをしらべました。"
+ ],
+ "友達はジャマイカに住んでいます。": [
+  "ともだちすんでいます。",
+  "ともだちはジャマイカにすんでいます。"
+ ],
+ "授業でブラジルの文化を学びました。": [
+  "じゅぎょうぶんかまなびました。",
+  "じゅぎょうでブラジルのぶんかをまなびました。"
+ ],
+ "ニュースでアメリカの話題を聞きました。": [
+  "わだいききました。",
+  "ニュースでアメリカのわだいをききました。"
+ ],
+ "旅行の本でアメリカ合衆国について読みました。": [
+  "りょこうほんあめりかがっしゅうこくよみました。",
+  "りょこうのほんでアメリカがっしゅうこくについてよみました。"
+ ],
+ "図書館で中国の地図を探しました。": [
+  "としょかんちゅうごくちずさがしました。",
+  "としょかんでちゅうごくのちずをさがしました。"
+ ],
+ "先生は韓国の歴史を説明しました。": [
+  "せんせいかんこくれきしせつめいしました。",
+  "せんせいはかんこくのれきしをせつめいしました。"
+ ],
+ "昨日、北朝鮮の音楽を聞きました。": [
+  "きのうきたちょうせんおんがくききました。",
+  "きのう、きたちょうせんのおんがくをききました。"
+ ],
+ "私は台湾の料理に興味があります。": [
+  "わたしたいわんりょうりきょうみがあります。",
+  "わたしはたいわんのりょうりにきょうみがあります。"
+ ],
+ "旅行の写真でイギリスを見ました。": [
+  "りょこうしゃしんみました。",
+  "りょこうのしゃしんでイギリスをみました。"
+ ],
+ "地図でフランスの場所を調べました。": [
+  "ちずばしょしらべました。",
+  "ちずでフランスのばしょをしらべました。"
+ ],
+ "友達はイタリアに住んでいます。": [
+  "ともだちすんでいます。",
+  "ともだちはイタリアにすんでいます。"
+ ],
+ "授業でスペインの文化を学びました。": [
+  "じゅぎょうぶんかまなびました。",
+  "じゅぎょうでスペインのぶんかをまなびました。"
+ ],
+ "ニュースでポルトガルの話題を聞きました。": [
+  "わだいききました。",
+  "ニュースでポルトガルのわだいをききました。"
+ ],
+ "旅行の本でカナダについて読みました。": [
+  "りょこうほんよみました。",
+  "りょこうのほんでカナダについてよみました。"
+ ],
+ "図書館でメキシコの地図を探しました。": [
+  "としょかんちずさがしました。",
+  "としょかんでメキシコのちずをさがしました。"
+ ],
+ "先生はアルゼンチンの歴史を説明しました。": [
+  "せんせいれきしせつめいしました。",
+  "せんせいはアルゼンチンのれきしをせつめいしました。"
+ ],
+ "昨日、チリの音楽を聞きました。": [
+  "きのうおんがくききました。",
+  "きのう、チリのおんがくをききました。"
+ ],
+ "私はペルーの料理に興味があります。": [
+  "わたしりょうりきょうみがあります。",
+  "わたしはペルーのりょうりにきょうみがあります。"
+ ],
+ "旅行の写真でコロンビアを見ました。": [
+  "りょこうしゃしんみました。",
+  "りょこうのしゃしんでコロンビアをみました。"
+ ],
+ "地図でウルグアイの場所を調べました。": [
+  "ちずばしょしらべました。",
+  "ちずでウルグアイのばしょをしらべました。"
+ ],
+ "友達はパラグアイに住んでいます。": [
+  "ともだちすんでいます。",
+  "ともだちはパラグアイにすんでいます。"
+ ],
+ "授業でボリビアの文化を学びました。": [
+  "じゅぎょうぶんかまなびました。",
+  "じゅぎょうでボリビアのぶんかをまなびました。"
+ ],
+ "ニュースでエクアドルの話題を聞きました。": [
+  "わだいききました。",
+  "ニュースでエクアドルのわだいをききました。"
+ ],
+ "旅行の本でベネズエラについて読みました。": [
+  "りょこうほんよみました。",
+  "りょこうのほんでベネズエラについてよみました。"
+ ],
+ "図書館でキューバの地図を探しました。": [
+  "としょかんちずさがしました。",
+  "としょかんでキューバのちずをさがしました。"
+ ],
+ "先生はパナマの歴史を説明しました。": [
+  "せんせいれきしせつめいしました。",
+  "せんせいはパナマのれきしをせつめいしました。"
+ ],
+ "昨日、コスタリカの音楽を聞きました。": [
+  "きのうおんがくききました。",
+  "きのう、コスタリカのおんがくをききました。"
+ ],
+ "私はグアテマラの料理に興味があります。": [
+  "わたしりょうりきょうみがあります。",
+  "わたしはグアテマラのりょうりにきょうみがあります。"
+ ],
+ "旅行の写真でホンジュラスを見ました。": [
+  "りょこうしゃしんみました。",
+  "りょこうのしゃしんでホンジュラスをみました。"
+ ],
+ "地図でニカラグアの場所を調べました。": [
+  "ちずばしょしらべました。",
+  "ちずでニカラグアのばしょをしらべました。"
+ ],
+ "友達はエルサルバドルに住んでいます。": [
+  "ともだちすんでいます。",
+  "ともだちはエルサルバドルにすんでいます。"
+ ],
+ "授業でドミニカ共和国の文化を学びました。": [
+  "じゅぎょうどみにかきょうわこくぶんかまなびました。",
+  "じゅぎょうでドミニカきょうわこくのぶんかをまなびました。"
+ ],
+ "ニュースでハイチの話題を聞きました。": [
+  "わだいききました。",
+  "ニュースでハイチのわだいをききました。"
+ ],
+ "旅行の本でバハマについて読みました。": [
+  "りょこうほんよみました。",
+  "りょこうのほんでバハマについてよみました。"
+ ],
+ "図書館でオーストラリアの地図を探しました。": [
+  "としょかんちずさがしました。",
+  "としょかんでオーストラリアのちずをさがしました。"
+ ],
+ "先生はニュージーランドの歴史を説明しました。": [
+  "せんせいれきしせつめいしました。",
+  "せんせいはニュージーランドのれきしをせつめいしました。"
+ ],
+ "昨日、インドの音楽を聞きました。": [
+  "きのうおんがくききました。",
+  "きのう、インドのおんがくをききました。"
+ ],
+ "私はインドネシアの料理に興味があります。": [
+  "わたしりょうりきょうみがあります。",
+  "わたしはインドネシアのりょうりにきょうみがあります。"
+ ],
+ "旅行の写真でベトナムを見ました。": [
+  "りょこうしゃしんみました。",
+  "りょこうのしゃしんでベトナムをみました。"
+ ],
+ "地図でフィリピンの場所を調べました。": [
+  "ちずばしょしらべました。",
+  "ちずでフィリピンのばしょをしらべました。"
+ ],
+ "友達はマレーシアに住んでいます。": [
+  "ともだちすんでいます。",
+  "ともだちはマレーシアにすんでいます。"
+ ],
+ "授業でシンガポールの文化を学びました。": [
+  "じゅぎょうぶんかまなびました。",
+  "じゅぎょうでシンガポールのぶんかをまなびました。"
+ ],
+ "ニュースでカンボジアの話題を聞きました。": [
+  "わだいききました。",
+  "ニュースでカンボジアのわだいをききました。"
+ ],
+ "旅行の本でラオスについて読みました。": [
+  "りょこうほんよみました。",
+  "りょこうのほんでラオスについてよみました。"
+ ],
+ "図書館でミャンマーの地図を探しました。": [
+  "としょかんちずさがしました。",
+  "としょかんでミャンマーのちずをさがしました。"
+ ],
+ "先生はネパールの歴史を説明しました。": [
+  "せんせいれきしせつめいしました。",
+  "せんせいはネパールのれきしをせつめいしました。"
+ ],
+ "昨日、ブータンの音楽を聞きました。": [
+  "きのうおんがくききました。",
+  "きのう、ブータンのおんがくをききました。"
+ ],
+ "私はバングラデシュの料理に興味があります。": [
+  "わたしりょうりきょうみがあります。",
+  "わたしはバングラデシュのりょうりにきょうみがあります。"
+ ],
+ "旅行の写真でパキスタンを見ました。": [
+  "りょこうしゃしんみました。",
+  "りょこうのしゃしんでパキスタンをみました。"
+ ],
+ "地図でスリランカの場所を調べました。": [
+  "ちずばしょしらべました。",
+  "ちずでスリランカのばしょをしらべました。"
+ ],
+ "友達はモンゴルに住んでいます。": [
+  "ともだちすんでいます。",
+  "ともだちはモンゴルにすんでいます。"
+ ],
+ "授業でカザフスタンの文化を学びました。": [
+  "じゅぎょうぶんかまなびました。",
+  "じゅぎょうでカザフスタンのぶんかをまなびました。"
+ ],
+ "ニュースでウズベキスタンの話題を聞きました。": [
+  "わだいききました。",
+  "ニュースでウズベキスタンのわだいをききました。"
+ ],
+ "旅行の本でキルギスについて読みました。": [
+  "りょこうほんよみました。",
+  "りょこうのほんでキルギスについてよみました。"
+ ],
+ "図書館でタジキスタンの地図を探しました。": [
+  "としょかんちずさがしました。",
+  "としょかんでタジキスタンのちずをさがしました。"
+ ],
+ "先生はトルクメニスタンの歴史を説明しました。": [
+  "せんせいれきしせつめいしました。",
+  "せんせいはトルクメニスタンのれきしをせつめいしました。"
+ ],
+ "昨日、トルコの音楽を聞きました。": [
+  "きのうおんがくききました。",
+  "きのう、トルコのおんがくをききました。"
+ ],
+ "私はギリシャの料理に興味があります。": [
+  "わたしりょうりきょうみがあります。",
+  "わたしはギリシャのりょうりにきょうみがあります。"
+ ],
+ "旅行の写真でスイスを見ました。": [
+  "りょこうしゃしんみました。",
+  "りょこうのしゃしんでスイスをみました。"
+ ],
+ "地図でオーストリアの場所を調べました。": [
+  "ちずばしょしらべました。",
+  "ちずでオーストリアのばしょをしらべました。"
+ ],
+ "友達はベルギーに住んでいます。": [
+  "ともだちすんでいます。",
+  "ともだちはベルギーにすんでいます。"
+ ],
+ "授業でオランダの文化を学びました。": [
+  "じゅぎょうぶんかまなびました。",
+  "じゅぎょうでオランダのぶんかをまなびました。"
+ ],
+ "ニュースでルクセンブルクの話題を聞きました。": [
+  "わだいききました。",
+  "ニュースでルクセンブルクのわだいをききました。"
+ ],
+ "旅行の本でデンマークについて読みました。": [
+  "りょこうほんよみました。",
+  "りょこうのほんでデンマークについてよみました。"
+ ],
+ "図書館でスウェーデンの地図を探しました。": [
+  "としょかんちずさがしました。",
+  "としょかんでスウェーデンのちずをさがしました。"
+ ],
+ "先生はノルウェーの歴史を説明しました。": [
+  "せんせいれきしせつめいしました。",
+  "せんせいはノルウェーのれきしをせつめいしました。"
+ ],
+ "昨日、フィンランドの音楽を聞きました。": [
+  "きのうおんがくききました。",
+  "きのう、フィンランドのおんがくをききました。"
+ ],
+ "私はアイスランドの料理に興味があります。": [
+  "わたしりょうりきょうみがあります。",
+  "わたしはアイスランドのりょうりにきょうみがあります。"
+ ],
+ "旅行の写真でアイルランドを見ました。": [
+  "りょこうしゃしんみました。",
+  "りょこうのしゃしんでアイルランドをみました。"
+ ],
+ "地図でポーランドの場所を調べました。": [
+  "ちずばしょしらべました。",
+  "ちずでポーランドのばしょをしらべました。"
+ ],
+ "友達はチェコに住んでいます。": [
+  "ともだちすんでいます。",
+  "ともだちはチェコにすんでいます。"
+ ],
+ "授業でスロバキアの文化を学びました。": [
+  "じゅぎょうぶんかまなびました。",
+  "じゅぎょうでスロバキアのぶんかをまなびました。"
+ ],
+ "ニュースでハンガリーの話題を聞きました。": [
+  "わだいききました。",
+  "ニュースでハンガリーのわだいをききました。"
+ ],
+ "旅行の本でルーマニアについて読みました。": [
+  "りょこうほんよみました。",
+  "りょこうのほんでルーマニアについてよみました。"
+ ],
+ "図書館でブルガリアの地図を探しました。": [
+  "としょかんちずさがしました。",
+  "としょかんでブルガリアのちずをさがしました。"
+ ],
+ "先生はクロアチアの歴史を説明しました。": [
+  "せんせいれきしせつめいしました。",
+  "せんせいはクロアチアのれきしをせつめいしました。"
+ ],
+ "昨日、セルビアの音楽を聞きました。": [
+  "きのうおんがくききました。",
+  "きのう、セルビアのおんがくをききました。"
+ ],
+ "私はスロベニアの料理に興味があります。": [
+  "わたしりょうりきょうみがあります。",
+  "わたしはスロベニアのりょうりにきょうみがあります。"
+ ],
+ "旅行の写真でボスニア・ヘルツェゴビナを見ました。": [
+  "りょこうしゃしんみました。",
+  "りょこうのしゃしんでボスニア・ヘルツェゴビナをみました。"
+ ],
+ "地図でモンテネグロの場所を調べました。": [
+  "ちずばしょしらべました。",
+  "ちずでモンテネグロのばしょをしらべました。"
+ ],
+ "友達はアルバニアに住んでいます。": [
+  "ともだちすんでいます。",
+  "ともだちはアルバニアにすんでいます。"
+ ],
+ "授業で北マケドニアの文化を学びました。": [
+  "じゅぎょうきたまけどにあぶんかまなびました。",
+  "じゅぎょうできたマケドニアのぶんかをまなびました。"
+ ],
+ "ニュースでウクライナの話題を聞きました。": [
+  "わだいききました。",
+  "ニュースでウクライナのわだいをききました。"
+ ],
+ "旅行の本でロシアについて読みました。": [
+  "りょこうほんよみました。",
+  "りょこうのほんでロシアについてよみました。"
+ ],
+ "図書館でベラルーシの地図を探しました。": [
+  "としょかんちずさがしました。",
+  "としょかんでベラルーシのちずをさがしました。"
+ ],
+ "先生はエストニアの歴史を説明しました。": [
+  "せんせいれきしせつめいしました。",
+  "せんせいはエストニアのれきしをせつめいしました。"
+ ],
+ "昨日、ラトビアの音楽を聞きました。": [
+  "きのうおんがくききました。",
+  "きのう、ラトビアのおんがくをききました。"
+ ],
+ "私はリトアニアの料理に興味があります。": [
+  "わたしりょうりきょうみがあります。",
+  "わたしはリトアニアのりょうりにきょうみがあります。"
+ ],
+ "旅行の写真でジョージアを見ました。": [
+  "りょこうしゃしんみました。",
+  "りょこうのしゃしんでジョージアをみました。"
+ ],
+ "地図でアルメニアの場所を調べました。": [
+  "ちずばしょしらべました。",
+  "ちずでアルメニアのばしょをしらべました。"
+ ],
+ "友達はアゼルバイジャンに住んでいます。": [
+  "ともだちすんでいます。",
+  "ともだちはアゼルバイジャンにすんでいます。"
+ ],
+ "授業でエジプトの文化を学びました。": [
+  "じゅぎょうぶんかまなびました。",
+  "じゅぎょうでエジプトのぶんかをまなびました。"
+ ],
+ "ニュースでモロッコの話題を聞きました。": [
+  "わだいききました。",
+  "ニュースでモロッコのわだいをききました。"
+ ],
+ "旅行の本でアルジェリアについて読みました。": [
+  "りょこうほんよみました。",
+  "りょこうのほんでアルジェリアについてよみました。"
+ ],
+ "図書館でチュニジアの地図を探しました。": [
+  "としょかんちずさがしました。",
+  "としょかんでチュニジアのちずをさがしました。"
+ ],
+ "先生はリビアの歴史を説明しました。": [
+  "せんせいれきしせつめいしました。",
+  "せんせいはリビアのれきしをせつめいしました。"
+ ],
+ "昨日、南アフリカの音楽を聞きました。": [
+  "きのうみなみあふりかおんがくききました。",
+  "きのう、みなみアフリカのおんがくをききました。"
+ ],
+ "私はナイジェリアの料理に興味があります。": [
+  "わたしりょうりきょうみがあります。",
+  "わたしはナイジェリアのりょうりにきょうみがあります。"
+ ]
+}));
+function exampleMarkup(w){
+ const [sentence,inline]=String(w.example||'').split(/\n\s*ひらがな\s*[:：]\s*/);
+ const jp=sentence.trim();
+ let kana=String(w.exampleHiragana||inline||'').trim();
+ const repair=legacyExamples.get(jp);
+ if(repair && kana===repair[0])kana=repair[1];
+ const annotated=kotobaFurigana(jp,kana);
+ const fallback=kana && !annotated.includes('<ruby>') && /[㐀-鿿々]/u.test(jp)
+  ? '<div lang="ja">'+escapeHtml(kana)+'</div>' : '';
+ return '<div class="example kotoba-example-lines"><div lang="ja" class="example-jp">'+annotated+'</div>'+fallback+
+  '<div lang="pt-BR">'+escapeHtml(w.translation||'')+'</div></div>';
 }
 /* v164: normalizar dados antigos salvos no aparelho, inclusive lotes importados.
    Não substitui leituras fornecidas pelo usuário nem atribui JLPT sem confirmação. */
@@ -311,7 +814,7 @@ function render(){
  if(!loaded){$("entries").innerHTML='<div class="panel empty">Carregando seu dicionário…</div>';return;}
  const q=M.searchText($("search").value),l=$("level").value,c=$("category").value,f=$("onlyFav").value;
  const list=($("sortDirection").value==='pt'?sortedPt:sortedJp).filter(w=>(!q||searchIndex.get(w.id)?.includes(q))&&(!l||w.level===l)&&(!c||w.category===c)&&(!f||w.fav)&&(dictionaryTab!=='favorites'||w.fav));
- $("count").textContent=words.length;$("favcount").textContent=words.filter(w=>w.fav).length;$("favoriteTabCount").textContent=words.filter(w=>w.fav).length;$("resultcount").textContent=list.length;$("entries").innerHTML=list.length?list.slice(0,window.kotobaVisibleLimitV200||10).map(w=>'<article class="entry"><button class="star-favorite" data-action="fav" data-id="'+escapeHtml(w.id)+'" aria-label="'+(w.fav?'Remover dos favoritos':'Adicionar aos favoritos')+'" title="'+(w.fav?'Remover dos favoritos':'Adicionar aos favoritos')+'" aria-pressed="'+!!w.fav+'">'+(w.fav?'★':'☆')+'</button>'+($('sortDirection').value==='pt'?'<h3>'+escapeHtml(kotobaCapitalizeTranslations(w.pt))+'</h3><div class="reading kotoba-word-furigana">'+kotobaFurigana(w.jp,w.kana)+' <span class="kotoba-romaji">'+escapeHtml(kotobaCapitalizeRomaji(w.romaji))+'</span></div>':'<h3 class="kotoba-word-furigana">'+kotobaFurigana(w.jp,w.kana)+'</h3><div class="reading kotoba-romaji">'+escapeHtml(kotobaCapitalizeRomaji(w.romaji))+'</div><div class="meaning">'+escapeHtml(kotobaCapitalizeTranslations(w.pt))+'</div>')+'<span class="tag"'+(w.jlptEstimated?' title="Nível estimado por heurística; não é classificação oficial"':'')+'>'+(w.level?escapeHtml(w.level)+(w.jlptEstimated?' ≈':''):'Sem nível')+'</span><span class="tag">'+escapeHtml(w.category)+'</span>'+(w.example?'<div class="example kotoba-example-lines">'+(function(){const parts=String(w.example||'').split(/\n\s*ひらがな\s*[:：]\s*/);const japanese=parts[0].trim();const hiragana=kotobaExampleKana(w,japanese,parts);const jpLine='<div><strong>Japonês:</strong> '+kotobaFurigana(japanese,hiragana)+'</div>';const kanaLine=hiragana?'<div><strong>Hiragana:</strong> '+escapeHtml(hiragana)+'</div>':'';const ptLine='<div><strong>Português:</strong> '+escapeHtml(w.translation||'')+'</div>';return $('sortDirection').value==='pt'?ptLine+kanaLine+jpLine:jpLine+kanaLine+ptLine})()+'</div>':'')+'<div class="actions"><button class="alt" data-action="speak" data-id="'+escapeHtml(w.id)+'"><svg class="word-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg> Ouvir</button><button type="button" class="alt" data-copy-word><svg class="word-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg> Copiar</button><button class="alt" data-action="edit" data-id="'+escapeHtml(w.id)+'"><svg class="word-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"></path></svg> Editar</button><button class="alt" data-action="delete" data-id="'+escapeHtml(w.id)+'"><svg class="word-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M5 6l1 15h12l1-15"></path><path d="M10 10v7M14 10v7"></path></svg> Excluir</button></div></article>').join(""):'<div class="panel">'+(dictionaryTab==="favorites"?"Você ainda não favoritou nenhuma palavra. Toque na estrela ☆ de uma palavra para salvá-la aqui.":"Nenhuma palavra encontrada.")+"</div>";if(list.length>(window.kotobaVisibleLimitV200||10)){
+ $("count").textContent=words.length;$("favcount").textContent=words.filter(w=>w.fav).length;$("favoriteTabCount").textContent=words.filter(w=>w.fav).length;$("resultcount").textContent=list.length;$("entries").innerHTML=list.length?list.slice(0,window.kotobaVisibleLimitV200||10).map(w=>'<article class="entry"><button class="star-favorite" data-action="fav" data-id="'+escapeHtml(w.id)+'" aria-label="'+(w.fav?'Remover dos favoritos':'Adicionar aos favoritos')+'" title="'+(w.fav?'Remover dos favoritos':'Adicionar aos favoritos')+'" aria-pressed="'+!!w.fav+'">'+(w.fav?'★':'☆')+'</button>'+($('sortDirection').value==='pt'?'<h3>'+escapeHtml(kotobaCapitalizeTranslations(w.pt))+'</h3><div class="reading kotoba-word-furigana">'+kotobaFurigana(w.jp,w.kana)+' <span class="kotoba-romaji">'+escapeHtml(kotobaCapitalizeRomaji(w.romaji))+'</span></div>':'<h3 class="kotoba-word-furigana">'+kotobaFurigana(w.jp,w.kana)+'</h3><div class="reading kotoba-romaji">'+escapeHtml(kotobaCapitalizeRomaji(w.romaji))+'</div><div class="meaning">'+escapeHtml(kotobaCapitalizeTranslations(w.pt))+'</div>')+'<span class="tag"'+(w.jlptEstimated?' title="Nível estimado por heurística; não é classificação oficial"':'')+'>'+(w.level?escapeHtml(w.level)+(w.jlptEstimated?' ≈':''):'Sem nível')+'</span><span class="tag">'+escapeHtml(w.category)+'</span>'+(w.example?exampleMarkup(w):'')+'<div class="actions"><button class="alt" data-action="speak" data-id="'+escapeHtml(w.id)+'"><svg class="word-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg> Ouvir</button><button type="button" class="alt" data-copy-word><svg class="word-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg> Copiar</button><button class="alt" data-action="edit" data-id="'+escapeHtml(w.id)+'"><svg class="word-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"></path></svg> Editar</button><button class="alt" data-action="delete" data-id="'+escapeHtml(w.id)+'"><svg class="word-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M5 6l1 15h12l1-15"></path><path d="M10 10v7M14 10v7"></path></svg> Excluir</button></div></article>').join(""):'<div class="panel">'+(dictionaryTab==="favorites"?"Você ainda não favoritou nenhuma palavra. Toque na estrela ☆ de uma palavra para salvá-la aqui.":"Nenhuma palavra encontrada.")+"</div>";if(list.length>(window.kotobaVisibleLimitV200||10)){
  const more=document.createElement("button");
  more.type="button";more.id="kotobaMoreV200";
  more.textContent="Mostrar mais palavras";

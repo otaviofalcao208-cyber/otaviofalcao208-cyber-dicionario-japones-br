@@ -212,3 +212,7 @@ body>header .brand-dot{width:6px;height:6px;border-radius:50%;margin-bottom:1px;
  body>header .brand svg.wordmark{height:19px}
  body>header .brand-dot{width:5px;height:5px}
 }
+
+body .entry .example-jp,body #study #c-example span[lang=ja]{font-size:1.15rem;line-height:2.25;line-break:strict;overflow-wrap:anywhere;color:var(--inkk)}
+.example-jp ruby,#c-example ruby{ruby-position:over;ruby-align:space-around}
+body .example-jp rt,body #c-example rt{font-size:.59em;font-weight:500;color:var(--bluek)}

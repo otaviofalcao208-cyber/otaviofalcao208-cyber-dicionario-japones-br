@@ -18,7 +18,7 @@ oval(490,268,92,13,'#0a1e4355');ctx.beginPath();ctx.moveTo(499,253);ctx.bezierCu
 for(let [dy,c] of [[10,'#102d59'],[5,'#d6edff'],[0,'#2856a7']])poly([[77,272+dy],[218,258+dy],[244,307+dy],[101,327+dy]],c);line([[92,273],[114,323]],'#8db7f1',3);
 oval(301,280,65,16,'#cfeaff');oval(301,279,51,11,'#719bc6');oval(349,246,22,20,'#d0edff');oval(349,246,14,12,'#5278a2');rect(254,219,91,61,'#ceeaff',[2,2,28,28]);oval(299,219,46,13,'#effaff');oval(299,220,40,10,'#4d3540');oval(298,219,22,6,'#bc9587');oval(298,219,17,4,'#674554');
 oval(411,328,42,7,'#1b365c88');oval(399,301,23,27,'#de617a',-.3);oval(420,302,22,26,'#c84e70',.3);line([[410,282],[405,266]],'#252445',4);oval(419,271,14,6,'#52b59f',-.5);
-const data=[['猫','ねこ · neko','Gato','猫は窓のそばにいます。','O gato está perto da janela.',79,33,"kotoba_100_v124_46"],['本','ほん · hon','Livro','本を読んでいます。','Estou lendo um livro.',27,81,"kotoba_100_v124_3"],['コーヒー','kōhī','Café','コーヒーを飲みます。','Tomo café.',50,69,"kotoba_v189_77"],['りんご','ringo','Maçã','りんごを食べます。','Como uma maçã.',69,84,"kotoba_100_v124_12"],['窓','まど · mado','Janela','窓を開けます。','Abro a janela.',43,19,"kotoba_100_v124_19"],['植物','しょくぶつ · shokubutsu','Planta','植物に水をあげます。','Rego a planta.',11,51,"kotoba_v228_52"]];
+const data=[['猫','ねこ · neko','Gato','<ruby>猫<rt>ねこ</rt></ruby>は<ruby>窓<rt>まど</rt></ruby>のそばにいます。','O gato está perto da janela.',79,33,"kotoba_100_v124_46"],['本','ほん · hon','Livro','<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいます。','Estou lendo um livro.',27,81,"kotoba_100_v124_3"],['コーヒー','kōhī','Café','コーヒーを<ruby>飲<rt>の</rt></ruby>みます。','Tomo café.',50,69,"kotoba_v189_77"],['りんご','ringo','Maçã','りんごを<ruby>食<rt>た</rt></ruby>べます。','Como uma maçã.',69,84,"kotoba_100_v124_12"],['窓','まど · mado','Janela','<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けます。','Abro a janela.',43,19,"kotoba_100_v124_19"],['植物','しょくぶつ · shokubutsu','Planta','<ruby>植物<rt>しょくぶつ</rt></ruby>に<ruby>水<rt>みず</rt></ruby>をあげます。','Rego a planta.',11,51,"kotoba_v228_52"]];
 let i=0,quiz=false,turn=0,score=0,locked=false;
 const el=id=>document.getElementById(id);
 const daily=()=>words.length?words[Math.floor(Date.now()/86400000)%words.length]:null;
@@ -54,7 +54,7 @@ function scene(){
  const w=data[i];locked=false;
  all('[data-pin]').forEach((b,j)=>{b.classList.toggle('sel',i===j);b.disabled=quiz;b.setAttribute('aria-label',quiz?'Objeto '+(j+1):data[j][2]);b.firstChild.textContent=j===i?'•':'+'});
  $('jp').textContent=w[0];$('kana').textContent=w[1];$('meaning').textContent=w[2];
- $('example').innerHTML=w[3]+'<small>'+w[4]+'</small>';
+ $('example').innerHTML='<span lang=ja>'+w[3]+'</span><small>'+w[4]+'</small>';
  $('position').textContent=(i+1)+' de 6';
  for(const k of ['meaning','example','move','love'])$(k).hidden=quiz;
  $('toggle').textContent=quiz?'Sair do quiz':'Iniciar quiz';
