@@ -31,6 +31,7 @@ try:
             page.add_init_script('''if(!localStorage.getItem('kotoba_words_v7'))localStorage.setItem('kotoba_words_v7', ''' + json.dumps(json.dumps(old, ensure_ascii=False)) + ''');''')
             page.goto(ORIGIN + '/index.html')
             expect(page.locator('#dailyCard')).to_be_visible(timeout=30000)
+            page.wait_for_function("document.querySelector('.brand img').naturalWidth === 192")
             page.screenshot(path=str(OUTPUT / ('inicio-mobile.png' if mobile else 'inicio-desktop.png')))
             if mobile:
                 for width,height in [(320,568),(360,740),(412,810),(844,390),(390,844)]:

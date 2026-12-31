@@ -1,12 +1,12 @@
 /* Kotoba v258 — versioned, transactionally prepared offline bundle.
    No HTML rewriting or automatic dictionary mutation. */
-const CACHE='kotoba-offline-v259-fc347f0b143c';
+const CACHE='kotoba-offline-v259-129845aac1b2';
 const ROOT=new URL('./',self.location.href);
 const CORE=[
  './src/interativo/player.html','./index.html','./pratica.html','./manifest.webmanifest',
  './src/android-bridge.js','./src/theme.css','./src/practice.css','./src/model.js','./src/store.js',
  './src/app.js','./src/backup.js','./src/cafe.js','./src/blue.css','./src/copy.js','./src/nav.js','./src/sync.js','./src/offline.js','./src/practice.js',
- './data/catalog-v258.json','./jlpt-niveis-v111.json','./kanji-dados.js','./tracos.js','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'
+ './data/catalog-v258.json','./jlpt-niveis-v111.json','./kanji-dados.js','./tracos.js','./icons/neko-192.png','./icons/neko-512.png','./icons/neko-maskable-512.png'
 ];
 const coreUrls=new Set(CORE.map(p=>new URL(p,ROOT).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{

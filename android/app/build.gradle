@@ -7,8 +7,8 @@ android {
         minSdk 24
         // The Activity handles system bars and keyboard insets.
         targetSdk 35
-        versionCode 261
-        versionName '2.59.2'
+        versionCode 262
+        versionName '2.59.3'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets { main.assets.srcDirs = [layout.buildDirectory.dir('generated/kotoba-assets')] }
