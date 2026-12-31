@@ -1,7 +1,7 @@
 // Kotoba v200 (teste): carregamento mais leve e cache de recursos estáticos.
-const CACHE = "kotoba-offline-v201-main-20261117";
+const CACHE = "kotoba-offline-v201-main-interativo-01";
 const CORE = [
-  "./index.html", "./pratica.html", "./layout-compartilhado.css",
+  "./src/interativo/player.html", "./index.html", "./pratica.html", "./layout-compartilhado.css",
   "./kanji-dados.js", "./tracos.js",
   "./manifest.webmanifest", "./icones.js",
   "./palavras-v196.js", "./palavras-v197.js",

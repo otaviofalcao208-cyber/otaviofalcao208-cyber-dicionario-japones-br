@@ -1,0 +1,3408 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kotoba • Japonês no dia a dia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f2f7ff;background:#091220;font:16px system-ui,sans-serif;color-scheme:dark;--green:#70f1ce;--dim:#a8bbd3}main{max-width:1160px;margin:auto;padding:0 18px}header,nav,.bar,.control,.brand{display:flex;align-items:center;gap:8px}header{height:76px;justify-content:space-between}.brand{font-size:25px;letter-spacing:-1px;font-weight:800}.brand b{background:#3c68dc;border-radius:11px;font-size:22px;width:37px;line-height:37px;text-align:center}em{font-style:normal;color:var(--green)}button,select{color:inherit;font:inherit;background:#1b2b43;border:0;border-radius:10px;cursor:pointer;padding:0 10px;min-height:41px}button:hover,select:hover{background-color:#2a4162}button:focus-visible,select:focus-visible{outline:2px solid orange}select{max-width:63%;font-size:14px}section{display:grid;grid-template-columns:1.1fr 1fr;gap:26px}video{display:block;width:100%;border-radius:18px;background:#000;aspect-ratio:16/9;cursor:pointer}aside,article{min-width:0}.bar{font:13px monospace;color:var(--dim);height:40px}input{accent-color:var(--green);flex:1;min-width:0;margin:0}nav{justify-content:space-between}#play{background:var(--green);color:#072722;width:50px}svg{vertical-align:middle;width:21px;height:21px;fill:currentColor}.control{gap:4px}#mode{flex:1;max-width:158px}#speed{padding:0 3px}#list{overflow:auto;height:calc(100dvh - 156px);scrollbar-width:thin;scrollbar-color:#334963 transparent;position:relative;overscroll-behavior:contain}article>p{margin:0 0 14px;color:var(--dim);font-size:14px}.line{padding:13px 12px;margin-bottom:9px;border-radius:16px;background:#142137;border:1px solid #22334a}.active{background:#103136;border-color:#4bb8aa}.jp,.pt{display:flex;flex-wrap:wrap;align-items:center}.jp{gap:3px}.jp button,.pt button{background:transparent;padding:3px 6px;font-size:23px;font-weight:600;min-width:34px}.jp small{display:block;font:14px system-ui;color:var(--dim);margin:3px 0}.pt{margin-top:6px}.pt button{min-width:0;padding:3px 2px;font-size:17px;font-weight:450;color:#d1dfef;min-height:34px}.jp .hit,.jp button:hover{background:var(--green);color:#042522}.hit small,.jp button:hover small{color:#13433c}.pt .hit,.pt button:hover{color:var(--green);text-decoration:underline;text-underline-offset:5px}.jump.hit{color:var(--green)}.jump{float:right;color:var(--dim);font:13px monospace;background:transparent;min-height:38px;padding:4px}#word{border-top:1px solid #24344a;margin-top:22px;padding:17px 0;color:var(--dim)}#word strong{color:white;font-size:24px;margin-right:12px}label{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--green);display:block;margin-bottom:10px}#tune{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px;margin-top:14px}#tune span{margin-right:auto}#tune button{font-size:13px;min-height:35px;padding:0 7px}details{color:var(--dim);margin:15px 0;font-size:14px}summary{cursor:pointer}
+@media(max-width:810px){main{padding:0 12px;max-width:590px}section{display:block}header{height:58px}.brand{font-size:20px}.brand b{width:31px;line-height:31px;font-size:18px}#episodes{font-size:13px}aside{position:sticky;top:0;background:#091220;padding:5px 0 9px;z-index:1}#list{height:max(260px,calc(100dvh - min(54vw,316px) - 205px))}article>p{font-size:13px;margin:4px 0 9px}#word{display:none}video{max-height:38dvh}nav{gap:4px}nav button{padding:0 6px}#play{width:40px}#mode{min-width:0;padding:0 2px;max-width:135px}.bar{height:33px}.line{padding:9px}.jp button{font-size:21px;padding:3px 5px}details{margin:8px 0}aside:has(details[open]){position:static}}
+@media(max-height:460px) and (orientation:landscape){section{display:grid;gap:10px}aside{position:static}header{height:46px}main{max-width:none}#list{height:74dvh}video{max-height:50dvh}}
+
+#status:empty{display:none}#status{width:100%;margin-top:5px}
+.brand{font-size:19px;color:#a8caff;letter-spacing:0}header{height:54px}
+@media(max-width:810px){main{padding:0 7px}.brand{font-size:16px}#episodes{padding:0 4px}#list{height:max(190px,calc(100dvh - min(54vw,316px,38dvh) - 223px))}}
+@media(max-width:360px){nav button{padding:0 4px}#mode,#speed{font-size:12px}.control{gap:1px}}
+</style>
+<main><header><div class=brand>Interativo</div><select id=episodes aria-label="Episódio"></select></header>
+<section><aside><video id=vid playsinline preload=auto></video>
+<button id=status role=status></button><div class=bar><span id=now>0:00</span><input aria-label="Posição do vídeo" type=range id=seek min=0 max=30 step=.005 value=0><span>0:30</span></div>
+<nav><div class=control><button id=back aria-label="Frase anterior"><svg viewBox="0 0 24 24"><path d="M4 4h3v16H4zM20 4L8 12l12 8z"/></svg></button><button id=play aria-label="Reproduzir"></button><button id=next aria-label="Próxima frase"><svg viewBox="0 0 24 24"><path d="M17 4h3v16h-3zM4 4l12 8-12 8z"/></svg></button></div>
+<select id=mode aria-label="Modo de reprodução"><option>Continuar</option><option>Só a palavra</option><option>Repetir palavra</option><option>Repetir frase</option></select>
+<select id=speed aria-label="Velocidade"><option value=".5">0,5×</option><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option></select></nav>
+<details><summary>Ajustar início da palavra</summary><div id=tune><span id=mark></span><button id=minus>−50 ms</button><button id=plus>+50 ms</button><button id=reset>Restaurar</button></div><p>Pause na palavra e ajuste o ponto de entrada. Cada ajuste toca uma prévia.</p></details>
+<div id=word></div></aside>
+<article><p>Toque em uma palavra para ouvir a partir dela.</p><div id=list></div></article></section></main>
+<script>
+const $=x=>document.getElementById(x),v=$('vid'),list=$('list'),ep=$('episodes'),mode=$('mode'),speed=$('speed'),seek=$('seek'),play=$('play')
+const data=[
+ {
+  "title": "Manhã em casa",
+  "rows": [
+   {
+    "w": [
+     "おはよう",
+     "ございます。"
+    ],
+    "r": [
+     "Ohayō",
+     "gozaimasu."
+    ],
+    "p": [
+     "Bom",
+     "dia!"
+    ],
+    "v": [
+     "おはよう",
+     "おはよう",
+     "bom dia"
+    ],
+    "m": [
+     0,
+     1
+    ],
+    "t": [
+     0.83,
+     1.44
+    ],
+    "e": [
+     1.44,
+     2.855
+    ]
+   },
+   {
+    "w": [
+     "今、",
+     "朝",
+     "の",
+     "七時",
+     "です。"
+    ],
+    "r": [
+     "Ima,",
+     "asa",
+     "no",
+     "shichi-ji",
+     "desu."
+    ],
+    "p": [
+     "Agora",
+     "são",
+     "sete",
+     "da",
+     "manhã."
+    ],
+    "v": [
+     "朝",
+     "あさ",
+     "manhã"
+    ],
+    "m": [
+     0,
+     4,
+     3,
+     2,
+     1
+    ],
+    "t": [
+     4.085,
+     5.18,
+     5.755,
+     6.195,
+     6.81
+    ],
+    "e": [
+     4.68,
+     5.755,
+     6.195,
+     6.81,
+     7.21
+    ]
+   },
+   {
+    "w": [
+     "カーテン",
+     "を",
+     "開けます。"
+    ],
+    "r": [
+     "Kāten",
+     "o",
+     "akemasu."
+    ],
+    "p": [
+     "Abro",
+     "as",
+     "cortinas."
+    ],
+    "v": [
+     "開ける",
+     "あける",
+     "abrir"
+    ],
+    "m": [
+     2,
+     1,
+     0
+    ],
+    "t": [
+     8.24,
+     8.935,
+     9.52
+    ],
+    "e": [
+     8.935,
+     9.305,
+     10.55
+    ]
+   },
+   {
+    "w": [
+     "今日",
+     "は",
+     "いい",
+     "天気",
+     "です",
+     "ね。"
+    ],
+    "r": [
+     "Kyō",
+     "wa",
+     "ii",
+     "tenki",
+     "desu",
+     "ne."
+    ],
+    "p": [
+     "Que",
+     "dia",
+     "bonito,",
+     "né?"
+    ],
+    "v": [
+     "天気",
+     "てんき",
+     "tempo, clima"
+    ],
+    "m": [
+     4,
+     3,
+     2,
+     5
+    ],
+    "t": [
+     11.935,
+     12.33,
+     12.8,
+     13.065,
+     13.625,
+     13.925
+    ],
+    "e": [
+     12.33,
+     12.61,
+     13.065,
+     13.625,
+     13.925,
+     14.185
+    ]
+   },
+   {
+    "w": [
+     "朝ご飯",
+     "を",
+     "作ります。"
+    ],
+    "r": [
+     "Asagohan",
+     "o",
+     "tsukurimasu."
+    ],
+    "p": [
+     "Preparo",
+     "o",
+     "café",
+     "da",
+     "manhã."
+    ],
+    "v": [
+     "朝ご飯",
+     "あさごはん",
+     "café da manhã"
+    ],
+    "m": [
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "t": [
+     16.035,
+     17.165,
+     17.42
+    ],
+    "e": [
+     17.165,
+     17.42,
+     18.29
+    ]
+   },
+   {
+    "w": [
+     "ご飯",
+     "と",
+     "みそ汁",
+     "です。"
+    ],
+    "r": [
+     "Gohan",
+     "to",
+     "misoshiru",
+     "desu."
+    ],
+    "p": [
+     "Tem",
+     "arroz",
+     "e",
+     "sopa",
+     "de",
+     "missô."
+    ],
+    "v": [
+     "みそ汁",
+     "みそしる",
+     "sopa de missô"
+    ],
+    "m": [
+     3,
+     0,
+     1,
+     2,
+     2,
+     2
+    ],
+    "t": [
+     19.5,
+     20.055,
+     20.49,
+     21.13
+    ],
+    "e": [
+     20.055,
+     20.345,
+     21.13,
+     21.635
+    ]
+   },
+   {
+    "w": [
+     "靴",
+     "を",
+     "履きます。"
+    ],
+    "r": [
+     "Kutsu",
+     "o",
+     "hakimasu."
+    ],
+    "p": [
+     "Calço",
+     "os",
+     "sapatos."
+    ],
+    "v": [
+     "靴",
+     "くつ",
+     "sapatos"
+    ],
+    "m": [
+     2,
+     1,
+     0
+    ],
+    "t": [
+     23.53,
+     23.91,
+     24.405
+    ],
+    "e": [
+     23.91,
+     24.24,
+     25.275
+    ]
+   },
+   {
+    "w": [
+     "それ",
+     "では、",
+     "行って",
+     "きます。"
+    ],
+    "r": [
+     "Sore",
+     "dewa,",
+     "itte",
+     "kimasu."
+    ],
+    "p": [
+     "Bom,",
+     "estou",
+     "saindo.",
+     "Até",
+     "mais!"
+    ],
+    "v": [
+     "行ってきます",
+     "いってきます",
+     "vou e já volto"
+    ],
+    "m": [
+     0,
+     2,
+     2,
+     3,
+     3
+    ],
+    "t": [
+     26.96,
+     27.31,
+     27.84,
+     28.41
+    ],
+    "e": [
+     27.31,
+     27.67,
+     28.41,
+     29.1
+    ]
+   }
+  ]
+ },
+ {
+  "title": "De trem para o trabalho",
+  "rows": [
+   {
+    "w": [
+     "駅",
+     "まで",
+     "歩きます。"
+    ],
+    "r": [
+     "Eki",
+     "made",
+     "arukimasu."
+    ],
+    "p": [
+     "Vou",
+     "a",
+     "pé",
+     "até",
+     "a",
+     "estação."
+    ],
+    "v": [
+     "駅",
+     "えき",
+     "estação"
+    ],
+    "m": [
+     2,
+     2,
+     2,
+     1,
+     0,
+     0
+    ],
+    "t": [
+     0.31,
+     0.725,
+     2.14
+    ],
+    "e": [
+     0.725,
+     1.255,
+     3.39
+    ]
+   },
+   {
+    "w": [
+     "あと",
+     "五分",
+     "です。"
+    ],
+    "r": [
+     "Ato",
+     "go-fun",
+     "desu."
+    ],
+    "p": [
+     "Faltam",
+     "cinco",
+     "minutos."
+    ],
+    "v": [
+     "五分",
+     "ごふん",
+     "cinco minutos"
+    ],
+    "m": [
+     0,
+     1,
+     1
+    ],
+    "t": [
+     4.025,
+     5.8,
+     6.49
+    ],
+    "e": [
+     4.635,
+     6.49,
+     7.14
+    ]
+   },
+   {
+    "w": [
+     "カード",
+     "を",
+     "タッチ",
+     "します。"
+    ],
+    "r": [
+     "Kādo",
+     "o",
+     "tacchi",
+     "shimasu."
+    ],
+    "p": [
+     "Encosto",
+     "o",
+     "cartão",
+     "no",
+     "leitor."
+    ],
+    "v": [
+     "カード",
+     "カード",
+     "cartão"
+    ],
+    "m": [
+     2,
+     1,
+     0,
+     3,
+     1
+    ],
+    "t": [
+     7.89,
+     8.495,
+     9.44,
+     10.125
+    ],
+    "e": [
+     8.495,
+     8.82,
+     10.125,
+     10.81
+    ]
+   },
+   {
+    "w": [
+     "改札",
+     "を",
+     "通ります。"
+    ],
+    "r": [
+     "Kaisatsu",
+     "o",
+     "tōrimasu."
+    ],
+    "p": [
+     "Passo",
+     "pela",
+     "catraca."
+    ],
+    "v": [
+     "改札",
+     "かいさつ",
+     "catraca"
+    ],
+    "m": [
+     2,
+     1,
+     0
+    ],
+    "t": [
+     11.525,
+     12.265,
+     13.4
+    ],
+    "e": [
+     12.265,
+     12.71,
+     14.6
+    ]
+   },
+   {
+    "w": [
+     "ホーム",
+     "で",
+     "電車",
+     "を",
+     "待ちます。"
+    ],
+    "r": [
+     "Hōmu",
+     "de",
+     "densha",
+     "o",
+     "machimasu."
+    ],
+    "p": [
+     "Espero",
+     "o",
+     "trem",
+     "na",
+     "plataforma."
+    ],
+    "v": [
+     "ホーム",
+     "ホーム",
+     "plataforma"
+    ],
+    "m": [
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "t": [
+     15.25,
+     15.725,
+     16.42,
+     16.995,
+     17.36
+    ],
+    "e": [
+     15.725,
+     16.06,
+     16.995,
+     17.36,
+     18.2
+    ]
+   },
+   {
+    "w": [
+     "電車",
+     "が",
+     "来ました。"
+    ],
+    "r": [
+     "Densha",
+     "ga",
+     "kimashita."
+    ],
+    "p": [
+     "O",
+     "trem",
+     "chegou."
+    ],
+    "v": [
+     "電車",
+     "でんしゃ",
+     "trem"
+    ],
+    "m": [
+     1,
+     0,
+     2
+    ],
+    "t": [
+     19.085,
+     19.715,
+     20.745
+    ],
+    "e": [
+     19.715,
+     20.11,
+     22.05
+    ]
+   },
+   {
+    "w": [
+     "窓",
+     "の",
+     "外",
+     "を",
+     "見ます。"
+    ],
+    "r": [
+     "Mado",
+     "no",
+     "soto",
+     "o",
+     "mimasu."
+    ],
+    "p": [
+     "Olho",
+     "pela",
+     "janela."
+    ],
+    "v": [
+     "窓",
+     "まど",
+     "janela"
+    ],
+    "m": [
+     4,
+     2,
+     0
+    ],
+    "t": [
+     22.765,
+     23.215,
+     23.8,
+     24.19,
+     24.95
+    ],
+    "e": [
+     23.215,
+     23.575,
+     24.19,
+     24.675,
+     25.76
+    ]
+   },
+   {
+    "w": [
+     "次",
+     "の",
+     "駅",
+     "で",
+     "降ります。"
+    ],
+    "r": [
+     "Tsugi",
+     "no",
+     "eki",
+     "de",
+     "orimasu."
+    ],
+    "p": [
+     "Desço",
+     "na",
+     "próxima",
+     "estação."
+    ],
+    "v": [
+     "降りる",
+     "おりる",
+     "descer"
+    ],
+    "m": [
+     4,
+     3,
+     0,
+     2
+    ],
+    "t": [
+     26.43,
+     26.79,
+     27.575,
+     28.01,
+     28.55
+    ],
+    "e": [
+     26.79,
+     27.05,
+     28.01,
+     28.215,
+     29.5
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Na biblioteca",
+  "rows": [
+   {
+    "w": [
+     "図書館",
+     "に",
+     "来ました。"
+    ],
+    "r": [
+     "Toshokan",
+     "ni",
+     "kimashita."
+    ],
+    "p": [
+     "Cheguei",
+     "à",
+     "biblioteca."
+    ],
+    "v": [
+     "図書館",
+     "としょかん",
+     "biblioteca"
+    ],
+    "m": [
+     2,
+     1,
+     0
+    ],
+    "t": [
+     0.845,
+     1.65,
+     1.92
+    ],
+    "e": [
+     1.65,
+     1.92,
+     2.95
+    ]
+   },
+   {
+    "w": [
+     "静か",
+     "です",
+     "ね。"
+    ],
+    "r": [
+     "Shizuka",
+     "desu",
+     "ne."
+    ],
+    "p": [
+     "Que",
+     "silêncio,",
+     "né?"
+    ],
+    "v": [
+     "静か",
+     "しずか",
+     "silencioso"
+    ],
+    "m": [
+     0,
+     0,
+     2
+    ],
+    "t": [
+     4.505,
+     5.23,
+     5.735
+    ],
+    "e": [
+     5.23,
+     5.735,
+     6.825
+    ]
+   },
+   {
+    "w": [
+     "本",
+     "を",
+     "探します。"
+    ],
+    "r": [
+     "Hon",
+     "o",
+     "sagashimasu."
+    ],
+    "p": [
+     "Procuro",
+     "um",
+     "livro."
+    ],
+    "v": [
+     "本",
+     "ほん",
+     "livro"
+    ],
+    "m": [
+     2,
+     1,
+     0
+    ],
+    "t": [
+     8.63,
+     8.875,
+     9.02
+    ],
+    "e": [
+     8.875,
+     9.02,
+     10.005
+    ]
+   },
+   {
+    "w": [
+     "あっ、",
+     "ありました。"
+    ],
+    "r": [
+     "A,",
+     "arimashita."
+    ],
+    "p": [
+     "Ah,",
+     "achei!"
+    ],
+    "v": [
+     "ありました",
+     "ありました",
+     "encontrei"
+    ],
+    "m": [
+     0,
+     1
+    ],
+    "t": [
+     12.09,
+     12.745
+    ],
+    "e": [
+     12.305,
+     14.13
+    ]
+   },
+   {
+    "w": [
+     "窓",
+     "の",
+     "そば",
+     "に",
+     "座ります。"
+    ],
+    "r": [
+     "Mado",
+     "no",
+     "soba",
+     "ni",
+     "suwarimasu."
+    ],
+    "p": [
+     "Sento",
+     "perto",
+     "da",
+     "janela."
+    ],
+    "v": [
+     "座る",
+     "すわる",
+     "sentar"
+    ],
+    "m": [
+     4,
+     2,
+     1,
+     0
+    ],
+    "t": [
+     15.79,
+     16.175,
+     16.37,
+     16.635,
+     16.995
+    ],
+    "e": [
+     16.175,
+     16.37,
+     16.635,
+     16.82,
+     17.905
+    ]
+   },
+   {
+    "w": [
+     "少し",
+     "読みます。"
+    ],
+    "r": [
+     "Sukoshi",
+     "yomimasu."
+    ],
+    "p": [
+     "Leio",
+     "um",
+     "pouco."
+    ],
+    "v": [
+     "読む",
+     "よむ",
+     "ler"
+    ],
+    "m": [
+     1,
+     0,
+     0
+    ],
+    "t": [
+     19.655,
+     20.52
+    ],
+    "e": [
+     20.52,
+     21.75
+    ]
+   },
+   {
+    "w": [
+     "この",
+     "本",
+     "を",
+     "借りたい",
+     "です。"
+    ],
+    "r": [
+     "Kono",
+     "hon",
+     "o",
+     "karitai",
+     "desu."
+    ],
+    "p": [
+     "Quero",
+     "pegar",
+     "este",
+     "livro",
+     "emprestado."
+    ],
+    "v": [
+     "借りる",
+     "かりる",
+     "pegar emprestado"
+    ],
+    "m": [
+     3,
+     3,
+     0,
+     1,
+     3
+    ],
+    "t": [
+     23.365,
+     23.645,
+     23.94,
+     24.05,
+     24.915
+    ],
+    "e": [
+     23.645,
+     23.94,
+     24.05,
+     24.915,
+     25.48
+    ]
+   },
+   {
+    "w": [
+     "カード",
+     "を",
+     "どうぞ。"
+    ],
+    "r": [
+     "Kādo",
+     "o",
+     "dōzo."
+    ],
+    "p": [
+     "Aqui",
+     "está",
+     "meu",
+     "cartão."
+    ],
+    "v": [
+     "どうぞ",
+     "どうぞ",
+     "aqui está"
+    ],
+    "m": [
+     2,
+     2,
+     1,
+     0
+    ],
+    "t": [
+     26.965,
+     27.54,
+     28.59
+    ],
+    "e": [
+     27.54,
+     27.89,
+     29.165
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Uma tigela de lámen",
+  "rows": [
+   {
+    "w": [
+     "今日",
+     "は",
+     "いい",
+     "天気",
+     "です",
+     "ね。"
+    ],
+    "r": [
+     "Kyō",
+     "wa",
+     "ii",
+     "tenki",
+     "desu",
+     "ne."
+    ],
+    "p": [
+     "Que",
+     "dia",
+     "bonito,",
+     "né?"
+    ],
+    "v": [
+     "天気",
+     "てんき",
+     "tempo, clima"
+    ],
+    "m": [
+     4,
+     3,
+     2,
+     5
+    ],
+    "t": [
+     0.685,
+     1.08,
+     1.55,
+     1.815,
+     2.375,
+     2.675
+    ],
+    "e": [
+     1.08,
+     1.36,
+     1.815,
+     2.375,
+     2.675,
+     2.935
+    ]
+   },
+   {
+    "w": [
+     "ラーメン",
+     "を",
+     "食べ",
+     "に",
+     "来ました。"
+    ],
+    "r": [
+     "Rāmen",
+     "o",
+     "tabe",
+     "ni",
+     "kimashita."
+    ],
+    "p": [
+     "Vim",
+     "comer",
+     "lámen."
+    ],
+    "v": [
+     "ラーメン",
+     "ラーメン",
+     "lámen"
+    ],
+    "m": [
+     4,
+     2,
+     0
+    ],
+    "t": [
+     4.495,
+     5.12,
+     5.535,
+     5.88,
+     6.05
+    ],
+    "e": [
+     5.12,
+     5.395,
+     5.88,
+     6.05,
+     6.645
+    ]
+   },
+   {
+    "w": [
+     "食券",
+     "を",
+     "買います。"
+    ],
+    "r": [
+     "Shokken",
+     "o",
+     "kaimasu."
+    ],
+    "p": [
+     "Compro",
+     "a",
+     "ficha",
+     "do",
+     "pedido."
+    ],
+    "v": [
+     "食券",
+     "しょっけん",
+     "ficha de refeição"
+    ],
+    "m": [
+     2,
+     1,
+     0,
+     1,
+     0
+    ],
+    "t": [
+     8.465,
+     8.995,
+     9.495
+    ],
+    "e": [
+     8.995,
+     9.355,
+     10.41
+    ]
+   },
+   {
+    "w": [
+     "卵",
+     "も",
+     "つけます。"
+    ],
+    "r": [
+     "Tamago",
+     "mo",
+     "tsukemasu."
+    ],
+    "p": [
+     "Vou",
+     "acrescentar",
+     "um",
+     "ovo."
+    ],
+    "v": [
+     "卵",
+     "たまご",
+     "ovo"
+    ],
+    "m": [
+     2,
+     2,
+     1,
+     0
+    ],
+    "t": [
+     11.535,
+     12.02,
+     12.725
+    ],
+    "e": [
+     12.02,
+     12.37,
+     14.625
+    ]
+   },
+   {
+    "w": [
+     "これ、",
+     "お願い",
+     "します。"
+    ],
+    "r": [
+     "Kore,",
+     "onegai",
+     "shimasu."
+    ],
+    "p": [
+     "Este",
+     "aqui,",
+     "por",
+     "favor."
+    ],
+    "v": [
+     "これ",
+     "これ",
+     "isto"
+    ],
+    "m": [
+     0,
+     0,
+     1,
+     2
+    ],
+    "t": [
+     16.035,
+     16.56,
+     17.21
+    ],
+    "e": [
+     16.335,
+     17.21,
+     17.9
+    ]
+   },
+   {
+    "w": [
+     "お水",
+     "を",
+     "ください。"
+    ],
+    "r": [
+     "Omizu",
+     "o",
+     "kudasai."
+    ],
+    "p": [
+     "Água,",
+     "por",
+     "favor."
+    ],
+    "v": [
+     "水",
+     "みず",
+     "água"
+    ],
+    "m": [
+     0,
+     2,
+     2
+    ],
+    "t": [
+     20.115,
+     20.62,
+     20.88
+    ],
+    "e": [
+     20.62,
+     20.88,
+     21.54
+    ]
+   },
+   {
+    "w": [
+     "いい",
+     "匂い",
+     "です",
+     "ね。"
+    ],
+    "r": [
+     "Ii",
+     "nioi",
+     "desu",
+     "ne."
+    ],
+    "p": [
+     "Que",
+     "cheiro",
+     "bom,",
+     "né?"
+    ],
+    "v": [
+     "匂い",
+     "におい",
+     "cheiro"
+    ],
+    "m": [
+     2,
+     1,
+     0,
+     3
+    ],
+    "t": [
+     24.125,
+     24.415,
+     24.785,
+     25.065
+    ],
+    "e": [
+     24.415,
+     24.785,
+     25.065,
+     25.39
+    ]
+   },
+   {
+    "w": [
+     "いただきます。"
+    ],
+    "r": [
+     "Itadakimasu."
+    ],
+    "p": [
+     "Agradeço",
+     "pela",
+     "refeição."
+    ],
+    "v": [
+     "いただきます",
+     "いただきます",
+     "antes de comer"
+    ],
+    "m": [
+     0,
+     0,
+     0
+    ],
+    "t": [
+     28.025
+    ],
+    "e": [
+     29.13
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Compras no mercado",
+  "rows": [
+   {
+    "w": [
+     "冷蔵庫",
+     "を",
+     "開けます。"
+    ],
+    "r": [
+     "Reizōko",
+     "o",
+     "akemasu."
+    ],
+    "p": [
+     "Abro",
+     "a",
+     "geladeira."
+    ],
+    "v": [
+     "冷蔵庫",
+     "れいぞうこ",
+     "geladeira"
+    ],
+    "m": [
+     2,
+     1,
+     0
+    ],
+    "t": [
+     0.205,
+     1.37,
+     2.245
+    ],
+    "e": [
+     1.37,
+     1.89,
+     3.305
+    ]
+   },
+   {
+    "w": [
+     "野菜",
+     "が",
+     "ありません。"
+    ],
+    "r": [
+     "Yasai",
+     "ga",
+     "arimasen."
+    ],
+    "p": [
+     "Não",
+     "tem",
+     "legumes."
+    ],
+    "v": [
+     "野菜",
+     "やさい",
+     "legumes e verduras"
+    ],
+    "m": [
+     2,
+     2,
+     0
+    ],
+    "t": [
+     3.945,
+     4.845,
+     5.915
+    ],
+    "e": [
+     4.845,
+     5.34,
+     7.06
+    ]
+   },
+   {
+    "w": [
+     "スーパー",
+     "に",
+     "行きます。"
+    ],
+    "r": [
+     "Sūpā",
+     "ni",
+     "ikimasu."
+    ],
+    "p": [
+     "Vou",
+     "ao",
+     "supermercado."
+    ],
+    "v": [
+     "スーパー",
+     "スーパー",
+     "supermercado"
+    ],
+    "m": [
+     2,
+     1,
+     0
+    ],
+    "t": [
+     7.775,
+     8.99,
+     9.635
+    ],
+    "e": [
+     8.99,
+     9.41,
+     10.72
+    ]
+   },
+   {
+    "w": [
+     "にんじん",
+     "を",
+     "二本",
+     "買います。"
+    ],
+    "r": [
+     "Ninjin",
+     "o",
+     "ni-hon",
+     "kaimasu."
+    ],
+    "p": [
+     "Compro",
+     "duas",
+     "cenouras."
+    ],
+    "v": [
+     "にんじん",
+     "にんじん",
+     "cenoura"
+    ],
+    "m": [
+     3,
+     2,
+     0
+    ],
+    "t": [
+     11.515,
+     12.255,
+     13.015,
+     13.6
+    ],
+    "e": [
+     12.255,
+     12.635,
+     13.6,
+     14.65
+    ]
+   },
+   {
+    "w": [
+     "卵",
+     "は",
+     "どこ",
+     "です",
+     "か。"
+    ],
+    "r": [
+     "Tamago",
+     "wa",
+     "doko",
+     "desu",
+     "ka?"
+    ],
+    "p": [
+     "Onde",
+     "ficam",
+     "os",
+     "ovos?"
+    ],
+    "v": [
+     "どこ",
+     "どこ",
+     "onde"
+    ],
+    "m": [
+     2,
+     3,
+     1,
+     0
+    ],
+    "t": [
+     15.56,
+     16.255,
+     17.235,
+     17.605,
+     17.985
+    ],
+    "e": [
+     16.255,
+     16.605,
+     17.605,
+     17.985,
+     18.365
+    ]
+   },
+   {
+    "w": [
+     "牛乳",
+     "の",
+     "隣",
+     "です。"
+    ],
+    "r": [
+     "Gyūnyū",
+     "no",
+     "tonari",
+     "desu."
+    ],
+    "p": [
+     "Ao",
+     "lado",
+     "do",
+     "leite."
+    ],
+    "v": [
+     "隣",
+     "となり",
+     "ao lado"
+    ],
+    "m": [
+     2,
+     2,
+     1,
+     0
+    ],
+    "t": [
+     19.18,
+     20.095,
+     20.85,
+     21.505
+    ],
+    "e": [
+     20.095,
+     20.515,
+     21.505,
+     22.175
+    ]
+   },
+   {
+    "w": [
+     "買い物",
+     "が",
+     "終わりました。"
+    ],
+    "r": [
+     "Kaimono",
+     "ga",
+     "owarimashita."
+    ],
+    "p": [
+     "Terminei",
+     "as",
+     "compras."
+    ],
+    "v": [
+     "買い物",
+     "かいもの",
+     "compras"
+    ],
+    "m": [
+     2,
+     1,
+     0
+    ],
+    "t": [
+     22.745,
+     23.695,
+     24.415
+    ],
+    "e": [
+     23.695,
+     24.1,
+     25.85
+    ]
+   },
+   {
+    "w": [
+     "家",
+     "に",
+     "帰ります。"
+    ],
+    "r": [
+     "Ie",
+     "ni",
+     "kaerimasu."
+    ],
+    "p": [
+     "Volto",
+     "para",
+     "casa."
+    ],
+    "v": [
+     "帰る",
+     "かえる",
+     "voltar"
+    ],
+    "m": [
+     2,
+     1,
+     0
+    ],
+    "t": [
+     26.54,
+     27.07,
+     27.665
+    ],
+    "e": [
+     27.07,
+     27.49,
+     29.62
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Um dia no escritório",
+  "rows": [
+   {
+    "w": [
+     "おはよう",
+     "ございます。"
+    ],
+    "r": [
+     "Ohayō",
+     "gozaimasu."
+    ],
+    "p": [
+     "Bom",
+     "dia!"
+    ],
+    "v": [
+     "おはよう",
+     "おはよう",
+     "bom dia"
+    ],
+    "m": [
+     0,
+     1
+    ],
+    "t": [
+     1.1,
+     1.975
+    ],
+    "e": [
+     1.975,
+     3.24
+    ]
+   },
+   {
+    "w": [
+     "仕事",
+     "を",
+     "始めます。"
+    ],
+    "r": [
+     "Shigoto",
+     "o",
+     "hajimemasu."
+    ],
+    "p": [
+     "Começo",
+     "a",
+     "trabalhar."
+    ],
+    "v": [
+     "仕事",
+     "しごと",
+     "trabalho"
+    ],
+    "m": [
+     2,
+     2,
+     0
+    ],
+    "t": [
+     4.115,
+     4.845,
+     5.525
+    ],
+    "e": [
+     4.845,
+     5.365,
+     7.08
+    ]
+   },
+   {
+    "w": [
+     "十時",
+     "から",
+     "会議",
+     "です。"
+    ],
+    "r": [
+     "Jū-ji",
+     "kara",
+     "kaigi",
+     "desu."
+    ],
+    "p": [
+     "A",
+     "reunião",
+     "começa",
+     "às",
+     "dez."
+    ],
+    "v": [
+     "会議",
+     "かいぎ",
+     "reunião"
+    ],
+    "m": [
+     2,
+     2,
+     3,
+     1,
+     0
+    ],
+    "t": [
+     8.24,
+     8.84,
+     9.64,
+     10.15
+    ],
+    "e": [
+     8.84,
+     9.29,
+     10.15,
+     10.81
+    ]
+   },
+   {
+    "w": [
+     "この",
+     "模型",
+     "を",
+     "見て",
+     "ください。"
+    ],
+    "r": [
+     "Kono",
+     "mokei",
+     "o",
+     "mite",
+     "kudasai."
+    ],
+    "p": [
+     "Veja",
+     "esta",
+     "maquete,",
+     "por",
+     "favor."
+    ],
+    "v": [
+     "模型",
+     "もけい",
+     "maquete"
+    ],
+    "m": [
+     3,
+     0,
+     1,
+     4,
+     4
+    ],
+    "t": [
+     11.525,
+     11.77,
+     12.32,
+     13.065,
+     13.535
+    ],
+    "e": [
+     11.77,
+     12.32,
+     12.96,
+     13.535,
+     14.62
+    ]
+   },
+   {
+    "w": [
+     "そろそろ",
+     "お昼",
+     "です",
+     "ね。"
+    ],
+    "r": [
+     "Sorosoro",
+     "ohiru",
+     "desu",
+     "ne."
+    ],
+    "p": [
+     "Já",
+     "está",
+     "na",
+     "hora",
+     "do",
+     "almoço,",
+     "né?"
+    ],
+    "v": [
+     "お昼",
+     "おひる",
+     "almoço"
+    ],
+    "m": [
+     0,
+     2,
+     0,
+     0,
+     0,
+     1,
+     3
+    ],
+    "t": [
+     15.655,
+     16.95,
+     17.56,
+     17.87
+    ],
+    "e": [
+     16.76,
+     17.56,
+     17.87,
+     18.37
+    ]
+   },
+   {
+    "w": [
+     "お弁当",
+     "を",
+     "食べます。"
+    ],
+    "r": [
+     "Obentō",
+     "o",
+     "tabemasu."
+    ],
+    "p": [
+     "Vou",
+     "comer",
+     "minha",
+     "marmita."
+    ],
+    "v": [
+     "お弁当",
+     "おべんとう",
+     "marmita"
+    ],
+    "m": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "t": [
+     19.135,
+     19.945,
+     20.48
+    ],
+    "e": [
+     19.945,
+     20.37,
+     22.07
+    ]
+   },
+   {
+    "w": [
+     "お先",
+     "に",
+     "失礼",
+     "します。"
+    ],
+    "r": [
+     "Osaki",
+     "ni",
+     "shitsurei",
+     "shimasu."
+    ],
+    "p": [
+     "Com",
+     "licença,",
+     "vou",
+     "sair",
+     "primeiro."
+    ],
+    "v": [
+     "お先に",
+     "おさきに",
+     "antes dos demais"
+    ],
+    "m": [
+     2,
+     2,
+     3,
+     3,
+     0
+    ],
+    "t": [
+     22.93,
+     23.66,
+     24.13,
+     24.85
+    ],
+    "e": [
+     23.66,
+     24.045,
+     24.85,
+     25.9
+    ]
+   },
+   {
+    "w": [
+     "また",
+     "明日。"
+    ],
+    "r": [
+     "Mata",
+     "ashita."
+    ],
+    "p": [
+     "Até",
+     "amanhã!"
+    ],
+    "v": [
+     "明日",
+     "あした",
+     "amanhã"
+    ],
+    "m": [
+     0,
+     1
+    ],
+    "t": [
+     26.83,
+     28.03
+    ],
+    "e": [
+     27.86,
+     29.835
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Chuva na saída da estação",
+  "rows": [
+   {
+    "w": [
+     "雨",
+     "が",
+     "降って",
+     "きました。"
+    ],
+    "r": [
+     "Ame",
+     "ga",
+     "futte",
+     "kimashita."
+    ],
+    "p": [
+     "Começou",
+     "a",
+     "chover."
+    ],
+    "v": [
+     "雨",
+     "あめ",
+     "chuva"
+    ],
+    "m": [
+     3,
+     2,
+     2
+    ],
+    "t": [
+     0.24,
+     0.85,
+     1.4,
+     2.02
+    ],
+    "e": [
+     0.85,
+     1.22,
+     2.02,
+     3.34
+    ]
+   },
+   {
+    "w": [
+     "すごい",
+     "雨",
+     "です",
+     "ね。"
+    ],
+    "r": [
+     "Sugoi",
+     "ame",
+     "desu",
+     "ne."
+    ],
+    "p": [
+     "Que",
+     "chuva",
+     "forte,",
+     "hein?"
+    ],
+    "v": [
+     "すごい",
+     "すごい",
+     "impressionante"
+    ],
+    "m": [
+     0,
+     1,
+     0,
+     3
+    ],
+    "t": [
+     4.05,
+     5.36,
+     5.77,
+     6.405
+    ],
+    "e": [
+     5.18,
+     5.77,
+     6.405,
+     7.09
+    ]
+   },
+   {
+    "w": [
+     "かばん",
+     "の",
+     "中",
+     "を",
+     "見ます。"
+    ],
+    "r": [
+     "Kaban",
+     "no",
+     "naka",
+     "o",
+     "mimasu."
+    ],
+    "p": [
+     "Olho",
+     "dentro",
+     "da",
+     "bolsa."
+    ],
+    "v": [
+     "かばん",
+     "かばん",
+     "bolsa"
+    ],
+    "m": [
+     4,
+     2,
+     1,
+     0
+    ],
+    "t": [
+     7.81,
+     8.435,
+     8.96,
+     9.57,
+     9.84
+    ],
+    "e": [
+     8.435,
+     8.765,
+     9.57,
+     9.84,
+     10.83
+    ]
+   },
+   {
+    "w": [
+     "傘",
+     "を",
+     "忘れました。"
+    ],
+    "r": [
+     "Kasa",
+     "o",
+     "wasuremashita."
+    ],
+    "p": [
+     "Esqueci",
+     "o",
+     "guarda-chuva."
+    ],
+    "v": [
+     "忘れる",
+     "わすれる",
+     "esquecer"
+    ],
+    "m": [
+     2,
+     0,
+     0
+    ],
+    "t": [
+     11.6,
+     12.21,
+     13.0
+    ],
+    "e": [
+     12.21,
+     12.53,
+     14.71
+    ]
+   },
+   {
+    "w": [
+     "傘",
+     "は",
+     "あります",
+     "か。"
+    ],
+    "r": [
+     "Kasa",
+     "wa",
+     "arimasu",
+     "ka?"
+    ],
+    "p": [
+     "Vocês",
+     "têm",
+     "guarda-chuva?"
+    ],
+    "v": [
+     "傘",
+     "かさ",
+     "guarda-chuva"
+    ],
+    "m": [
+     3,
+     2,
+     0
+    ],
+    "t": [
+     15.8,
+     16.48,
+     16.795,
+     17.65
+    ],
+    "e": [
+     16.48,
+     16.795,
+     17.65,
+     18.395
+    ]
+   },
+   {
+    "w": [
+     "これ",
+     "を",
+     "ください。"
+    ],
+    "r": [
+     "Kore",
+     "o",
+     "kudasai."
+    ],
+    "p": [
+     "Quero",
+     "este,",
+     "por",
+     "favor."
+    ],
+    "v": [
+     "ください",
+     "ください",
+     "por favor"
+    ],
+    "m": [
+     2,
+     0,
+     2,
+     2
+    ],
+    "t": [
+     19.15,
+     19.755,
+     20.425
+    ],
+    "e": [
+     19.755,
+     20.05,
+     22.05
+    ]
+   },
+   {
+    "w": [
+     "傘",
+     "を",
+     "開きます。"
+    ],
+    "r": [
+     "Kasa",
+     "o",
+     "hirakimasu."
+    ],
+    "p": [
+     "Abro",
+     "o",
+     "guarda-chuva."
+    ],
+    "v": [
+     "開く",
+     "ひらく",
+     "abrir"
+    ],
+    "m": [
+     2,
+     0,
+     0
+    ],
+    "t": [
+     22.895,
+     23.495,
+     24.075
+    ],
+    "e": [
+     23.495,
+     23.965,
+     25.835
+    ]
+   },
+   {
+    "w": [
+     "ゆっくり",
+     "帰ります。"
+    ],
+    "r": [
+     "Yukkuri",
+     "kaerimasu."
+    ],
+    "p": [
+     "Volto",
+     "para",
+     "casa",
+     "sem",
+     "pressa."
+    ],
+    "v": [
+     "ゆっくり",
+     "ゆっくり",
+     "devagar"
+    ],
+    "m": [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "t": [
+     26.575,
+     27.945
+    ],
+    "e": [
+     27.57,
+     29.67
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Dia de lavar roupa",
+  "rows": [
+   {
+    "w": [
+     "今日",
+     "は",
+     "洗濯",
+     "を",
+     "します。"
+    ],
+    "r": [
+     "Kyō",
+     "wa",
+     "sentaku",
+     "o",
+     "shimasu."
+    ],
+    "p": [
+     "Hoje",
+     "vou",
+     "lavar",
+     "roupa."
+    ],
+    "v": [
+     "洗濯",
+     "せんたく",
+     "lavagem de roupa"
+    ],
+    "m": [
+     0,
+     4,
+     4,
+     2
+    ],
+    "t": [
+     0.3,
+     0.755,
+     1.58,
+     2.445,
+     2.74
+    ],
+    "e": [
+     0.755,
+     1.015,
+     2.445,
+     2.74,
+     3.25
+    ]
+   },
+   {
+    "w": [
+     "白い",
+     "シャツ",
+     "を",
+     "分けます。"
+    ],
+    "r": [
+     "Shiroi",
+     "shatsu",
+     "o",
+     "wakemasu."
+    ],
+    "p": [
+     "Separo",
+     "as",
+     "camisas",
+     "brancas."
+    ],
+    "v": [
+     "白い",
+     "しろい",
+     "branco"
+    ],
+    "m": [
+     3,
+     1,
+     1,
+     0
+    ],
+    "t": [
+     4.055,
+     5.015,
+     5.325,
+     6.03
+    ],
+    "e": [
+     4.855,
+     5.325,
+     5.49,
+     7.01
+    ]
+   },
+   {
+    "w": [
+     "洗剤",
+     "を",
+     "入れます。"
+    ],
+    "r": [
+     "Senzai",
+     "o",
+     "iremasu."
+    ],
+    "p": [
+     "Coloco",
+     "o",
+     "sabão."
+    ],
+    "v": [
+     "洗剤",
+     "せんざい",
+     "detergente"
+    ],
+    "m": [
+     2,
+     0,
+     0
+    ],
+    "t": [
+     7.765,
+     8.73,
+     9.67
+    ],
+    "e": [
+     8.73,
+     8.975,
+     10.665
+    ]
+   },
+   {
+    "w": [
+     "ボタン",
+     "を",
+     "押します。"
+    ],
+    "r": [
+     "Botan",
+     "o",
+     "oshimasu."
+    ],
+    "p": [
+     "Aperto",
+     "o",
+     "botão."
+    ],
+    "v": [
+     "押す",
+     "おす",
+     "apertar"
+    ],
+    "m": [
+     2,
+     0,
+     0
+    ],
+    "t": [
+     11.53,
+     12.425,
+     13.36
+    ],
+    "e": [
+     12.425,
+     12.725,
+     14.445
+    ]
+   },
+   {
+    "w": [
+     "ベランダ",
+     "に",
+     "出ます。"
+    ],
+    "r": [
+     "Beranda",
+     "ni",
+     "demasu."
+    ],
+    "p": [
+     "Saio",
+     "para",
+     "a",
+     "varanda."
+    ],
+    "v": [
+     "ベランダ",
+     "ベランダ",
+     "varanda"
+    ],
+    "m": [
+     2,
+     1,
+     1,
+     0
+    ],
+    "t": [
+     15.45,
+     16.195,
+     17.165
+    ],
+    "e": [
+     16.195,
+     16.49,
+     18.215
+    ]
+   },
+   {
+    "w": [
+     "シャツ",
+     "を",
+     "干します。"
+    ],
+    "r": [
+     "Shatsu",
+     "o",
+     "hoshimasu."
+    ],
+    "p": [
+     "Estendo",
+     "as",
+     "camisas."
+    ],
+    "v": [
+     "干す",
+     "ほす",
+     "estender para secar"
+    ],
+    "m": [
+     2,
+     0,
+     0
+    ],
+    "t": [
+     19.355,
+     19.805,
+     20.915
+    ],
+    "e": [
+     19.805,
+     20.27,
+     22.0
+    ]
+   },
+   {
+    "w": [
+     "もう",
+     "乾きました。"
+    ],
+    "r": [
+     "Mō",
+     "kawakimashita."
+    ],
+    "p": [
+     "Já",
+     "secaram."
+    ],
+    "v": [
+     "乾く",
+     "かわく",
+     "secar"
+    ],
+    "m": [
+     0,
+     1
+    ],
+    "t": [
+     23.205,
+     24.175
+    ],
+    "e": [
+     23.74,
+     25.725
+    ]
+   },
+   {
+    "w": [
+     "きれい",
+     "に",
+     "たたみます。"
+    ],
+    "r": [
+     "Kirei",
+     "ni",
+     "tatamimasu."
+    ],
+    "p": [
+     "Dobro",
+     "tudo",
+     "com",
+     "capricho."
+    ],
+    "v": [
+     "たたむ",
+     "たたむ",
+     "dobrar"
+    ],
+    "m": [
+     2,
+     2,
+     1,
+     0
+    ],
+    "t": [
+     26.72,
+     27.345,
+     28.275
+    ],
+    "e": [
+     27.345,
+     27.55,
+     29.61
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Café com uma amiga",
+  "rows": [
+   {
+    "w": [
+     "友達",
+     "と",
+     "カフェ",
+     "に",
+     "来ました。"
+    ],
+    "r": [
+     "Tomodachi",
+     "to",
+     "kafe",
+     "ni",
+     "kimashita."
+    ],
+    "p": [
+     "Vim",
+     "à",
+     "cafeteria",
+     "com",
+     "uma",
+     "amiga."
+    ],
+    "v": [
+     "友達",
+     "ともだち",
+     "amigo ou amiga"
+    ],
+    "m": [
+     4,
+     3,
+     2,
+     1,
+     0,
+     0
+    ],
+    "t": [
+     0.375,
+     1.5,
+     1.87,
+     2.305,
+     2.525
+    ],
+    "e": [
+     1.5,
+     1.695,
+     2.305,
+     2.525,
+     3.28
+    ]
+   },
+   {
+    "w": [
+     "二人",
+     "です。"
+    ],
+    "r": [
+     "Futari",
+     "desu."
+    ],
+    "p": [
+     "Somos",
+     "duas."
+    ],
+    "v": [
+     "二人",
+     "ふたり",
+     "duas pessoas"
+    ],
+    "m": [
+     1,
+     0
+    ],
+    "t": [
+     4.135,
+     5.625
+    ],
+    "e": [
+     5.625,
+     6.99
+    ]
+   },
+   {
+    "w": [
+     "ホット",
+     "コーヒー",
+     "を",
+     "ください。"
+    ],
+    "r": [
+     "Hotto",
+     "kōhī",
+     "o",
+     "kudasai."
+    ],
+    "p": [
+     "Um",
+     "café",
+     "quente,",
+     "por",
+     "favor."
+    ],
+    "v": [
+     "コーヒー",
+     "コーヒー",
+     "café"
+    ],
+    "m": [
+     1,
+     1,
+     0,
+     3,
+     3
+    ],
+    "t": [
+     8.24,
+     8.87,
+     9.515,
+     9.925
+    ],
+    "e": [
+     8.87,
+     9.515,
+     9.925,
+     10.75
+    ]
+   },
+   {
+    "w": [
+     "ケーキ",
+     "も",
+     "お願い",
+     "します。"
+    ],
+    "r": [
+     "Kēki",
+     "mo",
+     "onegai",
+     "shimasu."
+    ],
+    "p": [
+     "Um",
+     "pedaço",
+     "de",
+     "bolo",
+     "também,",
+     "por",
+     "favor."
+    ],
+    "v": [
+     "ケーキ",
+     "ケーキ",
+     "bolo"
+    ],
+    "m": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     3
+    ],
+    "t": [
+     12.03,
+     12.6,
+     13.26,
+     13.98
+    ],
+    "e": [
+     12.6,
+     12.945,
+     13.98,
+     14.56
+    ]
+   },
+   {
+    "w": [
+     "半分こ",
+     "しよう。"
+    ],
+    "r": [
+     "Hanbunko",
+     "shiyō."
+    ],
+    "p": [
+     "Vamos",
+     "dividir",
+     "ao",
+     "meio?"
+    ],
+    "v": [
+     "半分",
+     "はんぶん",
+     "metade"
+    ],
+    "m": [
+     1,
+     1,
+     0,
+     0
+    ],
+    "t": [
+     15.635,
+     16.61
+    ],
+    "e": [
+     16.61,
+     18.205
+    ]
+   },
+   {
+    "w": [
+     "いちご",
+     "が",
+     "甘い",
+     "ね。"
+    ],
+    "r": [
+     "Ichigo",
+     "ga",
+     "amai",
+     "ne."
+    ],
+    "p": [
+     "O",
+     "morango",
+     "está",
+     "docinho,",
+     "né?"
+    ],
+    "v": [
+     "いちご",
+     "いちご",
+     "morango"
+    ],
+    "m": [
+     0,
+     0,
+     2,
+     2,
+     3
+    ],
+    "t": [
+     19.75,
+     20.305,
+     20.755,
+     21.33
+    ],
+    "e": [
+     20.305,
+     20.755,
+     21.33,
+     22.0
+    ]
+   },
+   {
+    "w": [
+     "今日",
+     "は",
+     "楽しかった",
+     "ね。"
+    ],
+    "r": [
+     "Kyō",
+     "wa",
+     "tanoshikatta",
+     "ne."
+    ],
+    "p": [
+     "Hoje",
+     "foi",
+     "divertido,",
+     "né?"
+    ],
+    "v": [
+     "楽しい",
+     "たのしい",
+     "divertido"
+    ],
+    "m": [
+     0,
+     2,
+     2,
+     3
+    ],
+    "t": [
+     23.255,
+     23.715,
+     24.17,
+     25.085
+    ],
+    "e": [
+     23.715,
+     24.02,
+     25.085,
+     25.735
+    ]
+   },
+   {
+    "w": [
+     "また",
+     "会おう",
+     "ね。"
+    ],
+    "r": [
+     "Mata",
+     "aō",
+     "ne."
+    ],
+    "p": [
+     "Vamos",
+     "nos",
+     "ver",
+     "de",
+     "novo!"
+    ],
+    "v": [
+     "会う",
+     "あう",
+     "encontrar"
+    ],
+    "m": [
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "t": [
+     26.62,
+     27.96,
+     28.73
+    ],
+    "e": [
+     27.48,
+     28.73,
+     29.35
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Um passeio entre cerejeiras",
+  "rows": [
+   {
+    "w": [
+     "公園",
+     "に",
+     "来ました。"
+    ],
+    "r": [
+     "Kōen",
+     "ni",
+     "kimashita."
+    ],
+    "p": [
+     "Chegamos",
+     "ao",
+     "parque."
+    ],
+    "v": [
+     "公園",
+     "こうえん",
+     "parque"
+    ],
+    "m": [
+     2,
+     1,
+     0
+    ],
+    "t": [
+     0.74,
+     1.335,
+     1.9
+    ],
+    "e": [
+     1.335,
+     1.58,
+     2.695
+    ]
+   },
+   {
+    "w": [
+     "桜",
+     "が",
+     "満開",
+     "です。"
+    ],
+    "r": [
+     "Sakura",
+     "ga",
+     "mankai",
+     "desu."
+    ],
+    "p": [
+     "As",
+     "cerejeiras",
+     "estão",
+     "em",
+     "plena",
+     "flor."
+    ],
+    "v": [
+     "満開",
+     "まんかい",
+     "floração plena"
+    ],
+    "m": [
+     0,
+     0,
+     3,
+     2,
+     2,
+     2
+    ],
+    "t": [
+     4.46,
+     5.03,
+     5.45,
+     6.095
+    ],
+    "e": [
+     5.03,
+     5.45,
+     6.095,
+     6.65
+    ]
+   },
+   {
+    "w": [
+     "ここ",
+     "に",
+     "座りましょう。"
+    ],
+    "r": [
+     "Koko",
+     "ni",
+     "suwarimashō."
+    ],
+    "p": [
+     "Vamos",
+     "nos",
+     "sentar",
+     "aqui."
+    ],
+    "v": [
+     "ここ",
+     "ここ",
+     "aqui"
+    ],
+    "m": [
+     2,
+     2,
+     2,
+     0
+    ],
+    "t": [
+     8.125,
+     8.525,
+     9.26
+    ],
+    "e": [
+     8.525,
+     8.975,
+     10.335
+    ]
+   },
+   {
+    "w": [
+     "お弁当",
+     "を",
+     "食べましょう。"
+    ],
+    "r": [
+     "Obentō",
+     "o",
+     "tabemashō."
+    ],
+    "p": [
+     "Vamos",
+     "comer",
+     "nossa",
+     "marmita."
+    ],
+    "v": [
+     "お弁当",
+     "おべんとう",
+     "marmita"
+    ],
+    "m": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "t": [
+     11.965,
+     12.715,
+     13.12
+    ],
+    "e": [
+     12.715,
+     12.945,
+     14.13
+    ]
+   },
+   {
+    "w": [
+     "風",
+     "が",
+     "吹いて",
+     "います。"
+    ],
+    "r": [
+     "Kaze",
+     "ga",
+     "fuite",
+     "imasu."
+    ],
+    "p": [
+     "Está",
+     "ventando."
+    ],
+    "v": [
+     "風",
+     "かぜ",
+     "vento"
+    ],
+    "m": [
+     3,
+     2
+    ],
+    "t": [
+     16.38,
+     16.75,
+     16.975,
+     17.425
+    ],
+    "e": [
+     16.75,
+     16.975,
+     17.425,
+     17.865
+    ]
+   },
+   {
+    "w": [
+     "写真",
+     "を",
+     "撮ります。"
+    ],
+    "r": [
+     "Shashin",
+     "o",
+     "torimasu."
+    ],
+    "p": [
+     "Tiro",
+     "uma",
+     "foto."
+    ],
+    "v": [
+     "写真",
+     "しゃしん",
+     "foto"
+    ],
+    "m": [
+     2,
+     0,
+     0
+    ],
+    "t": [
+     19.47,
+     20.015,
+     20.71
+    ],
+    "e": [
+     20.015,
+     20.32,
+     21.69
+    ]
+   },
+   {
+    "w": [
+     "川",
+     "の",
+     "そば",
+     "を",
+     "歩きます。"
+    ],
+    "r": [
+     "Kawa",
+     "no",
+     "soba",
+     "o",
+     "arukimasu."
+    ],
+    "p": [
+     "Caminho",
+     "à",
+     "beira",
+     "do",
+     "rio."
+    ],
+    "v": [
+     "川",
+     "かわ",
+     "rio"
+    ],
+    "m": [
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "t": [
+     23.45,
+     23.825,
+     24.05,
+     24.55,
+     24.835
+    ],
+    "e": [
+     23.825,
+     24.05,
+     24.55,
+     24.835,
+     25.465
+    ]
+   },
+   {
+    "w": [
+     "また",
+     "来よう",
+     "ね。"
+    ],
+    "r": [
+     "Mata",
+     "koyō",
+     "ne."
+    ],
+    "p": [
+     "Vamos",
+     "voltar",
+     "aqui,",
+     "tá?"
+    ],
+    "v": [
+     "また",
+     "また",
+     "de novo"
+    ],
+    "m": [
+     1,
+     1,
+     0,
+     2
+    ],
+    "t": [
+     26.98,
+     27.47,
+     27.925
+    ],
+    "e": [
+     27.47,
+     27.925,
+     28.155
+    ]
+   }
+  ]
+ }
+]
+let rows,idx=-1,k=-1,stop=null,orig,mods={},url
+try{mods=JSON.parse(localStorage.kotobaTimesV1||'{}')}catch{}
+function clock(t){return '0:'+String(Math.floor(t)).padStart(2,'0')}
+function jump(i,j,preview=false){
+ if(!v.hasAttribute('src'))return
+ let a=rows[i],m=preview?1:mode.selectedIndex
+ stop=m?{start:m===3?a.t[0]:a.t[j],end:m===3?a.e.at(-1):a.e[j],loop:m>1}:null
+ v.currentTime=a.t[j];paint(a.t[j]);v.play().catch(()=>{})
+}
+function adjust(delta){
+ let a=rows[idx],key=[ep.selectedIndex,idx,k].join('-'),t=delta?+(a.t[k]+delta).toFixed(3):orig[idx][k]
+ if(t<idx*3.75||t<(a.t[k-1]||-1)+.06||t>a.e[k]-.06)return
+ if(k)a.e[k-1]=Math.min(t,orig[idx].ends[k-1]===orig[idx][k]?t:orig[idx].ends[k-1])
+ mods[key]=a.t[k]=t
+ try{localStorage.kotobaTimesV1=JSON.stringify(mods)}catch{}
+ mark();jump(idx,k,true)
+}
+function mark(){$('mark').textContent=rows[idx].w[k]+' · '+rows[idx].t[k].toFixed(3)+' s'}
+function paint(t){
+ let i=Math.min(7,Math.floor(t/3.75)),a=rows[i],j=Math.max(0,a.t.findLastIndex(x=>x<=t+.001))
+ seek.value=t;$('now').textContent=clock(t)
+ if(idx===i&&k===j)return
+ let card=list.children[i]
+ if(i!==idx){
+ list.children[idx]?.classList.remove('active');card.classList.add('active')
+ list.scrollTo({top:Math.max(0,card.offsetTop-(list.clientHeight-card.offsetHeight)*.38),behavior:idx<0?'instant':'smooth'})
+ $('word').innerHTML='<label>Vocabulário · '+(i+1)+' / 8</label><strong>'+a.v[0]+'</strong>'+a.v[1]+' &nbsp; · &nbsp; '+a.v[2]
+ }
+ list.querySelectorAll('.hit').forEach(b=>b.classList.remove('hit'))
+ card.querySelectorAll('[data-n="'+j+'"]').forEach(b=>b.classList.add('hit'))
+ idx=i;k=j;mark()
+}
+function load(){
+ v.pause();stop=null;idx=k=-1
+ let n=ep.selectedIndex,d=data[n]
+ rows=structuredClone(d.rows)
+ orig=rows.map(a=>Object.assign([...a.t],{ends:[...a.e]}))
+ list.innerHTML=rows.map((a,i)=>{
+ a.t.forEach((x,j)=>{let t=mods[[n,i,j].join('-')];if(t!=null){if(j)a.e[j-1]=a.e[j-1]===x?t:Math.min(t,a.e[j-1]);a.t[j]=t}})
+ return '<div class=line><button class=jump data-n=0 aria-label="Ouvir frase '+(i+1)+'">'+clock(a.t[0])+'</button><div class=jp>'+a.w.map((w,j)=>'<button data-n="'+j+'"><span lang=ja>'+w+'</span><small>'+a.r[j]+'</small></button>').join('')+'</div><div class=pt>'+a.p.map((p,j)=>'<button data-n="'+a.m[j]+'">'+p+'</button>').join('')+'</div></div>'
+ }).join('')
+ const token=++generation
+ if(url)URL.revokeObjectURL(url)
+ v.removeAttribute('src');v.load()
+ const status=$('status')
+ status.textContent='Carregando episódio…'
+ paint(0);icon()
+ fetch('./'+n+'.mp4').then(res=>{
+  if(!res.ok)throw Error('Vídeo indisponível')
+  return res.blob()
+ }).then(blob=>{
+  if(token!==generation)return
+  v.src=url=URL.createObjectURL(blob)
+  v.defaultPlaybackRate=v.playbackRate=+speed.value
+  status.textContent=''
+ }).catch(()=>{if(token===generation)status.textContent='Episódio indisponível. Confira a conexão e toque aqui para tentar novamente.'})
+}
+let generation=0
+$('status').onclick=load
+v.onerror=()=>{$('status').textContent='Não foi possível reproduzir. Toque aqui para tentar novamente.'}
+list.onclick=e=>{let b=e.target.closest('button');if(b)jump([...list.children].indexOf(b.closest('.line')),+b.dataset.n)}
+function icon(){
+ play.ariaLabel=v.paused?'Reproduzir':'Pausar';play.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(v.paused?'M6 3L21 12L6 21Z':'M5 4h5v16H5zM14 4h5v16h-5z')+'"/></svg>'
+}
+v.onpause=v.onplay=icon
+play.onclick=v.onclick=()=>{if(!v.hasAttribute('src'))return;if(!v.paused)v.pause();else if(!stop&&mode.selectedIndex)jump(v.ended?0:idx,v.ended?0:k);else v.play()}
+$('back').onclick=()=>jump(Math.max(0,idx-1),0)
+$('next').onclick=()=>jump(Math.min(7,idx+1),0)
+$('minus').onclick=()=>adjust(-.05);$('plus').onclick=()=>adjust(.05);$('reset').onclick=()=>adjust(0)
+speed.onchange=()=>v.defaultPlaybackRate=v.playbackRate=+speed.value
+mode.onchange=()=>{stop=null;if(mode.selectedIndex)jump(idx,k)}
+seek.oninput=()=>{stop=null;mode.selectedIndex=0;v.currentTime=+seek.value;paint(v.currentTime)}
+data.forEach((a,i)=>ep.add(new Option(String(i+1).padStart(2,'0')+'  ·  '+a.title,i)));ep.onchange=load
+function tick(){
+ if(stop&&!v.seeking&&!v.paused&&v.currentTime>=stop.end-.004){
+ if(stop.loop)v.currentTime=stop.start
+ else{v.pause();v.currentTime=stop.end-.012;stop=null}
+ }
+ paint(v.currentTime);requestAnimationFrame(tick)
+}
+load();tick()
+</script></html>
