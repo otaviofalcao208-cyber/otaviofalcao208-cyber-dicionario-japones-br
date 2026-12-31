@@ -1,6 +1,6 @@
 /* Kotoba v258 — versioned, transactionally prepared offline bundle.
    No HTML rewriting or automatic dictionary mutation. */
-const CACHE='kotoba-offline-v259-744fd0c6c380';
+const CACHE='kotoba-offline-v259-3b6d5c0ca1e3';
 const ROOT=new URL('./',self.location.href);
 const CORE=[
  './index.html','./pratica.html','./manifest.webmanifest',

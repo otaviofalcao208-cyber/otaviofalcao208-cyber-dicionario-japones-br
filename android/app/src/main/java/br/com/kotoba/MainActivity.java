@@ -30,14 +30,18 @@ public class MainActivity extends Activity {
     @Override public void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
         web=new WebView(this);
-        setContentView(web);
+        android.widget.FrameLayout viewport=new android.widget.FrameLayout(this);
+        viewport.setBackgroundColor(Color.rgb(17,24,39));
+        viewport.addView(web);
+        setContentView(viewport);
         web.setBackgroundColor(Color.rgb(246,246,240));
         if(android.os.Build.VERSION.SDK_INT>=30){
-            web.setOnApplyWindowInsetsListener((v,insets)->{
+            viewport.setOnApplyWindowInsetsListener((v,insets)->{
                 android.graphics.Insets i=insets.getInsets(android.view.WindowInsets.Type.systemBars()|android.view.WindowInsets.Type.displayCutout()|android.view.WindowInsets.Type.ime());
                 v.setPadding(i.left,i.top,i.right,i.bottom);return WindowInsets.CONSUMED;
             });
         }
+        viewport.requestApplyInsets();
         WebSettings settings=web.getSettings();
         settings.setJavaScriptEnabled(true);settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);settings.setAllowContentAccess(false);

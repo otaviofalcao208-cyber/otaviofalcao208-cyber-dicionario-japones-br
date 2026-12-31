@@ -31,6 +31,16 @@ try:
             page.goto(ORIGIN + '/index.html')
             expect(page.locator('#dailyCard')).to_be_visible(timeout=30000)
             page.screenshot(path=str(OUTPUT / ('inicio-mobile.png' if mobile else 'inicio-desktop.png')))
+            if mobile:
+                for width,height in [(320,568),(360,740),(412,810),(844,390),(390,844)]:
+                    page.set_viewport_size(dict(width=width,height=height))
+                    page.evaluate("window.scrollTo(0,0)")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
+                    assert page.locator('.brand').bounding_box()['y'] >= 0
+                    page.screenshot(path=str(OUTPUT / f'inicio-{width}.png'))
+                    page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
+                    page.wait_for_function("document.querySelector('#dailyCard').getBoundingClientRect().bottom <= document.querySelector('nav').getBoundingClientRect().top")
+                page.evaluate("window.scrollTo(0,0)")
             nav(page, 'dict', mobile)
             expect(page.locator('#count')).to_have_text('8815', timeout=30000)
             expect(page.locator('#offlineStatus')).to_contain_text('Offline pronto', timeout=60000)
