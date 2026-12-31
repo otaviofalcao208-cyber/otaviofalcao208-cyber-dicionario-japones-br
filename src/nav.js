@@ -12,7 +12,10 @@
  active(key==='backup'?'account':key);
  const player=document.querySelector('#interativo iframe');
  if(page==='interativo'){
-  if(!player.hasAttribute('src'))player.src='./src/interativo/player.html';
+  if(!player.hasAttribute('src')){
+   const episode=new URLSearchParams(location.search).get('ep');
+   player.src='./src/interativo/player.html'+(/^\d{1,3}$/.test(episode||'')?'?ep='+episode:'');
+  }
  }else if(player.hasAttribute('src')){
   player.contentDocument?.querySelector('video')?.pause();
  }
