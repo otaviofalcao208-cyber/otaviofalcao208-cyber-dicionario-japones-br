@@ -1,3 +1,4 @@
+import re
 """Integration tests, run with genuine Chromium on GitHub Actions."""
 from pathlib import Path
 import json
@@ -78,6 +79,17 @@ try:
                 if i == 5:
                     expect(page.locator('#c-feedback')).to_contain_text('6 de 6')
                 page.locator('#c-advance').click()
+            nav(page, 'interativo', mobile)
+            lesson = page.frame_locator('#interativo iframe')
+            expect(lesson.locator('#episodes option')).to_have_count(10)
+            expect(lesson.locator('.line')).to_have_count(8)
+            expect(lesson.locator('#vid')).to_have_attribute('src', re.compile('^blob:'))
+            lesson.locator('#episodes').select_option('1')
+            expect(lesson.locator('.line').first).to_contain_text('駅')
+            expect(lesson.locator('#vid')).to_have_attribute('src', re.compile('^blob:'))
+            page.screenshot(path=str(OUTPUT / ('interativo-mobile.png' if mobile else 'interativo-desktop.png')))
+            nav(page, 'study', mobile)
+            assert lesson.locator('#vid').evaluate('el => el.paused')
             context.set_offline(True)
             page.reload()
             expect(page.locator('#c-love')).to_have_attribute('aria-pressed','true',timeout=30000)

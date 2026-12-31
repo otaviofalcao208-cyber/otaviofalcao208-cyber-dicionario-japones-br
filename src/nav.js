@@ -1,7 +1,7 @@
 (()=>{
  const practice=!!document.getElementById('pad');
  const links=document.querySelectorAll('[data-go]');
- const pages=['home','dictionary','study','account','backup'];
+ const pages=['home','dictionary','study','interativo','account','backup'];
  function active(key){links.forEach(b=>{const yes=b.dataset.go===key;b.classList.toggle('active',yes);if(yes)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
  function route(){
  if(practice){active('write');return}
@@ -10,6 +10,12 @@
  const key=raw==='dictionary'?'dict':raw,page=['fav','dict'].includes(key)?'dictionary':pages.includes(key)?key:'home';
  pages.forEach(p=>$(p).classList.toggle('hidden',p!==page));
  active(key==='backup'?'account':key);
+ const player=document.querySelector('#interativo iframe');
+ if(page==='interativo'){
+  if(!player.hasAttribute('src'))player.src='./src/interativo/player.html';
+ }else if(player.hasAttribute('src')){
+  player.contentDocument?.querySelector('video')?.pause();
+ }
  if(page==="dictionary"){
  $("searchPanel").classList.remove("hidden");$("searchToggle").setAttribute("aria-expanded","true");
  dictionaryTab=key==='fav'?'favorites':'all';

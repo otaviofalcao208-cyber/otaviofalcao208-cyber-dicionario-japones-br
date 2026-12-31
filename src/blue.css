@@ -196,3 +196,9 @@ body #home .hero button{color:#244a89}
  body .shortcuts svg{width:25px;height:25px;padding:4px}
  body>nav button{font-size:10px}
 }
+
+body>nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:600px){
+ body>nav{gap:1px;padding-left:max(3px,env(safe-area-inset-left));padding-right:max(3px,env(safe-area-inset-right))}
+ body>nav button{font-size:clamp(9px,2.55vw,12px);letter-spacing:-.2px;min-width:0}
+}

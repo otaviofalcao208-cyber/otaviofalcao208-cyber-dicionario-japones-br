@@ -1,9 +1,9 @@
 /* Kotoba v258 — versioned, transactionally prepared offline bundle.
    No HTML rewriting or automatic dictionary mutation. */
-const CACHE='kotoba-offline-v259-3b6d5c0ca1e3';
+const CACHE='kotoba-offline-v259-60919b1a4e04';
 const ROOT=new URL('./',self.location.href);
 const CORE=[
- './index.html','./pratica.html','./manifest.webmanifest',
+ './src/interativo/player.html','./index.html','./pratica.html','./manifest.webmanifest',
  './src/android-bridge.js','./src/theme.css','./src/practice.css','./src/model.js','./src/store.js',
  './src/app.js','./src/backup.js','./src/cafe.js','./src/blue.css','./src/copy.js','./src/nav.js','./src/sync.js','./src/offline.js','./src/practice.js',
  './data/catalog-v258.json','./jlpt-niveis-v111.json','./kanji-dados.js','./tracos.js','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'
@@ -30,13 +30,15 @@ self.addEventListener('fetch',event=>{
   const cache=await caches.open(CACHE);
   const clean=new URL(url.href);clean.search='';clean.hash='';
   if(req.mode==='navigate'){
+   if(clean.href===new URL('./src/interativo/player.html',ROOT).href)return await cache.match(clean)||await fetch(req);
    const page=clean.pathname.endsWith('/pratica.html')?new URL('./pratica.html',ROOT):new URL('./index.html',ROOT);
    // HTML and its JS are an atomic version. The worker updates independently.
    if(clean.pathname===ROOT.pathname||coreUrls.has(clean.href))return await cache.match(page)||await fetch(req);
    try{return await fetch(req)}catch{return await cache.match(page)||Response.error()}
   }
+  if(/\/src\/interativo\/\d+\.mp4$/.test(clean.pathname)){const hit=await cache.match(clean);if(hit)return hit}
   if(coreUrls.has(clean.href))return await cache.match(clean)||await fetch(req);
   // Optional large dictionaries/resources: network first, cache only successful data.
-  try{const response=await fetch(req);if(response.ok&&response.type==='basic'&&/\.(json|jsonx|js|css|png)$/.test(url.pathname)&&!url.pathname.endsWith('/sw.js')){const clone=response.clone();event.waitUntil(cache.put(req,clone).catch(()=>{}))}return response}catch{return await cache.match(req)||Response.error()}
+  try{const response=await fetch(req);if(response.ok&&response.type==='basic'&&/\.(json|jsonx|js|css|png|mp4)$/.test(url.pathname)&&!url.pathname.endsWith('/sw.js')){const clone=response.clone();event.waitUntil(cache.put(req,clone).catch(()=>{}))}return response}catch{return await cache.match(req)||Response.error()}
  })());
 });
