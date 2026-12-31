@@ -201,3 +201,14 @@ body>nav{grid-template-columns:repeat(6,minmax(0,1fr))}
  body>nav{gap:1px;padding-left:max(3px,env(safe-area-inset-left));padding-right:max(3px,env(safe-area-inset-right))}
  body>nav button{font-size:clamp(9px,2.55vw,12px);letter-spacing:-.2px;min-width:0}
 }
+
+/* O link de início mantém a cor do texto mesmo quando a aba está ativa. */
+body>header button.brand,body>header button.brand.active{color:var(--ink);background:transparent}
+body>header .brand-name{display:flex;align-items:flex-end;gap:3px;margin-bottom:2px}
+body>header .brand svg.wordmark{display:block;height:23px;width:auto;aspect-ratio:132/34}
+body>header .brand-dot{width:6px;height:6px;border-radius:50%;margin-bottom:1px;background:#079963}
+:root[data-theme=dark] .brand-dot{background:#52e69e}
+@media(max-width:600px){
+ body>header .brand svg.wordmark{height:19px}
+ body>header .brand-dot{width:5px;height:5px}
+}

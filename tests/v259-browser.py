@@ -14,6 +14,12 @@ OUTPUT = ROOT / 'test-results'
 OUTPUT.mkdir(exist_ok=True)
 server = subprocess.Popen([sys.executable, '-m', 'http.server', '8128', '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+def check_brand(page):
+    mark = page.locator('header .wordmark')
+    expect(mark).to_be_visible()
+    expect(page.locator('header .brand-dot')).to_be_visible()
+    assert mark.evaluate("m => getComputedStyle(m).color !== getComputedStyle(m.closest('header')).backgroundColor && m.getBoundingClientRect().width > 65")
+
 def nav(page, name, mobile):
     page.locator(f'nav button[data-go="{name}"]').click()
     page.wait_for_function("document.documentElement.scrollWidth <= innerWidth + 2")
@@ -32,6 +38,7 @@ try:
             page.goto(ORIGIN + '/index.html')
             expect(page.locator('#dailyCard')).to_be_visible(timeout=30000)
             page.wait_for_function("document.querySelector('.brand img').naturalWidth === 192")
+            check_brand(page)
             page.screenshot(path=str(OUTPUT / ('inicio-mobile.png' if mobile else 'inicio-desktop.png')))
             if mobile:
                 for width,height in [(320,568),(360,740),(412,810),(844,390),(390,844)]:
@@ -96,6 +103,7 @@ try:
             expect(page.locator('#c-love')).to_have_attribute('aria-pressed','true',timeout=30000)
             nav(page, 'write', mobile)
             expect(page.locator('#target')).to_be_visible(timeout=30000)
+            check_brand(page)
             context.set_offline(False)
             assert not errors, errors
             context.close()
