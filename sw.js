@@ -1,6 +1,6 @@
 /* Kotoba v258 — versioned, transactionally prepared offline bundle.
    No HTML rewriting or automatic dictionary mutation. */
-const CACHE='kotoba-offline-v259-60919b1a4e04';
+const CACHE='kotoba-offline-v259-fc347f0b143c';
 const ROOT=new URL('./',self.location.href);
 const CORE=[
  './src/interativo/player.html','./index.html','./pratica.html','./manifest.webmanifest',
@@ -15,6 +15,9 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   // A partial network failure must not activate an incomplete version.
   await cache.addAll(CORE.map(path=>new Request(new URL(path,ROOT),{cache:'reload'})));
  }catch(error){await caches.delete(CACHE);throw error}
+ // v201 never responds to OFFLINE_STATUS. Take over only once the full
+ // v259 bundle is ready, without reloading pages or losing unsaved input.
+ if((await caches.keys()).some(k=>k.startsWith('kotoba-offline-v201')))await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('kotoba-offline-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();
