@@ -21,6 +21,7 @@ test('Furigana nos 60 episódios sem mudar as palavras',()=>{
  const player=fs.readFileSync('src/interativo/player.html','utf8');
  const code=player.slice(player.indexOf('const readings ='),player.indexOf('const data='));
  const render=vm.runInNewContext(code+';rubyWord');
+ for(const [word,reading] of [["畳","たたみ"],["急","きゅう"],["閉じます。","と"],["閉めます。","し"]])assert.ok(render(word,"").includes("<rt>"+reading+"</rt>"));
  const lessons=JSON.parse(player.split('const data=')[1].split('\n')[0].replace(/;$/,''));
  assert.equal(lessons.length,60);
  for(const ep of lessons)for(const line of ep.rows)line.w.forEach((w,j)=>check(render(w,line.r[j]),w));
