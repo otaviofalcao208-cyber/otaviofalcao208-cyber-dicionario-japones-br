@@ -18,11 +18,11 @@ let refreshTimer;window.addEventListener('kotoba-state',()=>{clearTimeout(refres
 window.addEventListener('kotoba-storage',e=>notify(e.detail.msg));
 async function init(){
  try{
-  await Store.ready;
-  const [r,l]=await Promise.all([fetch('./data/catalog-v258.json'),fetch('./jlpt-niveis-v111.json')]);if(!r.ok)throw Error('Catálogo indisponível');catalog=await r.json();if(!Array.isArray(catalog)||catalog.length<8000)throw Error('Catálogo inválido');
-  if(l.ok)jlpt=M.jlptIndex(await l.json());const migrated=await Store.migrate(catalog,jlpt);
-  loaded=true;window.kotobaWordsLoadedV200=true;refresh();notify(migrated?'':'Catálogo pronto, mas os dados pessoais não foram persistidos. Exporte um backup antes de fechar.');
- }catch(error){$('entries').textContent='Não foi possível carregar o catálogo. Conecte-se e atualize a página. Seus dados locais foram preservados.';notify(error.message);console.error(error)}
+  await Store.ready;window.aberturaKotoba?.(.22);
+  const [r,l]=await Promise.all([fetch('./data/catalog-v258.json'),fetch('./jlpt-niveis-v111.json')]);if(!r.ok)throw Error('Catálogo indisponível');window.aberturaKotoba?.(.52);catalog=await r.json();if(!Array.isArray(catalog)||catalog.length<8000)throw Error('Catálogo inválido');
+  if(l.ok)jlpt=M.jlptIndex(await l.json());window.aberturaKotoba?.(.76);const migrated=await Store.migrate(catalog,jlpt);
+  loaded=true;window.kotobaWordsLoadedV200=true;refresh();window.aberturaKotoba?.(1);notify(migrated?'':'Catálogo pronto, mas os dados pessoais não foram persistidos. Exporte um backup antes de fechar.');
+ }catch(error){window.aberturaKotoba?.('erro');$('entries').textContent='Não foi possível carregar o catálogo. Conecte-se e atualize a página. Seus dados locais foram preservados.';notify(error.message);console.error(error)}
 }
 function kotobaKanaRomaji(input){
  const dig={きゃ:"kya",きゅ:"kyu",きょ:"kyo",しゃ:"sha",しゅ:"shu",しょ:"sho",ちゃ:"cha",ちゅ:"chu",ちょ:"cho",にゃ:"nya",にゅ:"nyu",にょ:"nyo",ひゃ:"hya",ひゅ:"hyu",ひょ:"hyo",みゃ:"mya",みゅ:"myu",みょ:"myo",りゃ:"rya",りゅ:"ryu",りょ:"ryo",ぎゃ:"gya",ぎゅ:"gyu",ぎょ:"gyo",じゃ:"ja",じゅ:"ju",じょ:"jo",びゃ:"bya",びゅ:"byu",びょ:"byo",ぴゃ:"pya",ぴゅ:"pyu",ぴょ:"pyo",ふぁ:"fa",ふぃ:"fi",ふぇ:"fe",ふぉ:"fo",てぃ:"ti",でぃ:"di",うぃ:"wi",うぇ:"we",うぉ:"wo"};

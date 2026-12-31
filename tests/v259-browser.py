@@ -35,7 +35,16 @@ try:
             page.on('pageerror', lambda error: errors.append(str(error)))
             old = [{**CATALOG[0], 'fav': True}, {'id': 'legacy-personal', 'jp': '保護試験', 'kana': 'ほごしけん', 'pt': 'teste de proteção v258', 'level': 'N3', 'category': 'Substantivos', 'fav': True}]
             page.add_init_script('''if(!localStorage.getItem('kotoba_words_v7'))localStorage.setItem('kotoba_words_v7', ''' + json.dumps(json.dumps(old, ensure_ascii=False)) + ''');''')
+            page.add_init_script('''window.splashSeen = false;
+                new MutationObserver((records, obs) => {
+                    if(document.querySelector('#abertura .ab-wordmark')){
+                        window.splashSeen = true;
+                        obs.disconnect();
+                    }
+                }).observe(document, {subtree:true,childList:true});''')
             page.goto(ORIGIN + '/index.html')
+            assert page.evaluate("window.splashSeen")
+            expect(page.locator('#abertura')).to_have_count(0,timeout=10000)
             expect(page.locator('#dailyCard')).to_be_visible(timeout=30000)
             page.wait_for_function("document.querySelector('.brand img').naturalWidth === 192")
             check_brand(page)

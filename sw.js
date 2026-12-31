@@ -1,8 +1,9 @@
 /* Kotoba v258 — versioned, transactionally prepared offline bundle.
    No HTML rewriting or automatic dictionary mutation. */
-const CACHE='kotoba-offline-v259-c31acb5a1195';
+const CACHE='kotoba-offline-v259-11dd04ab30bc';
 const ROOT=new URL('./',self.location.href);
 const CORE=[
+ './src/abertura.css',
  './src/interativo/player.html','./index.html','./pratica.html','./manifest.webmanifest',
  './src/android-bridge.js','./src/theme.css','./src/practice.css','./src/model.js','./src/store.js',
  './src/app.js','./src/backup.js','./src/cafe.js','./src/blue.css','./src/copy.js','./src/nav.js','./src/sync.js','./src/offline.js','./src/practice.js',
