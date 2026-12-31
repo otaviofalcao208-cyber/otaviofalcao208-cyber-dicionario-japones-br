@@ -46,6 +46,7 @@ try:
             nav(page, 'dict', mobile)
             expect(page.locator('#count')).to_have_text('8815', timeout=30000)
             page.locator('#search').fill('teste de proteção v258')
+            expect(page.locator("#resultcount")).to_have_text("1")
             expect(favorite).to_have_attribute('aria-pressed', 'false')
             assert page.evaluate('JSON.parse(localStorage.getItem("kotoba_words_v7"))[1].fav')
             favorite.click()
