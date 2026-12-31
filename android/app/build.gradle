@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'br.com.kotoba'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'br.com.kotoba'
+        minSdk 24
+        // The Activity handles system bars and keyboard insets.
+        targetSdk 35
+        versionCode 259
+        versionName '2.59'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets { main.assets.srcDirs = [layout.buildDirectory.dir('generated/kotoba-assets')] }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
+tasks.register('copyWebAssets', Sync) {
+    from(rootProject.projectDir.parentFile) {
+        include 'index.html','pratica.html','manifest.webmanifest','src/**','icons/**','data/catalog-v258.json','jlpt-niveis-v111.json','kanji-dados.js','tracos.js','jmdict-leitura-unica.json','palavras-10mil.json'
+    }
+    into layout.buildDirectory.dir('generated/kotoba-assets')
+}
+tasks.named('preBuild').configure { dependsOn tasks.named('copyWebAssets') }

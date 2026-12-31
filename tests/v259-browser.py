@@ -1,0 +1,81 @@
+"""Integration tests, run with genuine Chromium on GitHub Actions."""
+from pathlib import Path
+import json
+import subprocess
+import sys
+import time
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG = json.loads((ROOT / 'data/catalog-v258.json').read_text())
+ORIGIN = 'http://127.0.0.1:8128'
+OUTPUT = ROOT / 'test-results'
+OUTPUT.mkdir(exist_ok=True)
+server = subprocess.Popen([sys.executable, '-m', 'http.server', '8128', '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+def nav(page, name, mobile):
+    page.locator(f'nav button[data-go="{name}"]').click()
+    page.wait_for_function("document.documentElement.scrollWidth <= innerWidth + 2")
+
+try:
+    time.sleep(1)
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        for mobile in (False, True):
+            context = browser.new_context(viewport={'width': 390 if mobile else 1440, 'height': 844 if mobile else 950}, is_mobile=mobile, has_touch=mobile)
+            errors = []
+            page = context.new_page()
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            old = [{**CATALOG[0], 'fav': True}, {'id': 'legacy-personal', 'jp': '保護試験', 'kana': 'ほごしけん', 'pt': 'teste de proteção v258', 'level': 'N3', 'category': 'Substantivos', 'fav': True}]
+            page.add_init_script('''if(!localStorage.getItem('kotoba_words_v7'))localStorage.setItem('kotoba_words_v7', ''' + json.dumps(json.dumps(old, ensure_ascii=False)) + ''');''')
+            page.goto(ORIGIN + '/index.html')
+            expect(page.locator('#dailyCard')).to_be_visible(timeout=30000)
+            page.screenshot(path=str(OUTPUT / ('inicio-mobile.png' if mobile else 'inicio-desktop.png')))
+            nav(page, 'dict', mobile)
+            expect(page.locator('#count')).to_have_text('8815', timeout=30000)
+            expect(page.locator('#offlineStatus')).to_contain_text('Offline pronto', timeout=60000)
+            page.screenshot(path=str(OUTPUT / ('mobile.png' if mobile else 'desktop.png')))
+            page.locator('#search').fill('teste de proteção v258')
+            expect(page.locator('#resultcount')).to_have_text('1')
+            favorite = page.locator('#entries button[data-action="fav"]')
+            expect(favorite).to_have_attribute('aria-pressed', 'true')
+            favorite.click()
+            expect(favorite).to_have_attribute('aria-pressed', 'false')
+            page.evaluate('KotobaStore.flush()')
+            page.reload()
+            nav(page, 'dict', mobile)
+            expect(page.locator('#count')).to_have_text('8815', timeout=30000)
+            page.locator('#search').fill('teste de proteção v258')
+            expect(favorite).to_have_attribute('aria-pressed', 'false')
+            assert page.evaluate('JSON.parse(localStorage.getItem("kotoba_words_v7"))[1].fav')
+            favorite.click()
+            expect(favorite).to_have_attribute('aria-pressed', 'true')
+            page.evaluate('KotobaStore.flush()')
+            nav(page, 'study', mobile)
+            expect(page.locator('#c-jp')).to_have_text('猫')
+            page.screenshot(path=str(OUTPUT / ('cafe-mobile.png' if mobile else 'cafe-desktop.png')))
+            page.locator('#c-love').click()
+            expect(page.locator('#c-love')).to_have_attribute('aria-pressed','true')
+            page.evaluate('KotobaStore.flush()')
+            nav(page,'fav',mobile)
+            page.locator('#search').fill('猫')
+            expect(page.locator('#entries')).to_contain_text('猫')
+            nav(page,'study',mobile)
+            page.locator('#c-toggle').click()
+            for i in range(6):
+                page.locator(f'[data-pick="{i}"]').click()
+                if i == 5:
+                    expect(page.locator('#c-feedback')).to_contain_text('6 de 6')
+                page.locator('#c-advance').click()
+            context.set_offline(True)
+            page.reload()
+            expect(page.locator('#c-love')).to_have_attribute('aria-pressed','true',timeout=30000)
+            nav(page, 'write', mobile)
+            expect(page.locator('#target')).to_be_visible(timeout=30000)
+            context.set_offline(False)
+            assert not errors, errors
+            context.close()
+        browser.close()
+    print('Desktop e celular: migração, busca, favoritos, Café, prática e cache offline OK')
+finally:
+    server.terminate()

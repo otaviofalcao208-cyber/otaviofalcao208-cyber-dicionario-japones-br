@@ -1,6 +1,7 @@
 name: Gerar modelos offline dos 2136 kanji jōyō
 on:
   push:
+    branches: [main]
     paths:
       - "gerar-tracos-joyo.py"
       - "joyo-kanji.txt"
@@ -20,15 +21,7 @@ jobs:
       - name: Gerar modelos locais
         run: python3 gerar-tracos-joyo.py /tmp/kanjivg
       - name: Atualizar versão offline
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p=Path("sw.js")
-          text=p.read_text()
-          import re
-          text=re.sub(r'kotoba-offline-v\d+', 'kotoba-offline-v36', text)
-          p.write_text(text)
-          PY
+        run: node tools/stamp-cache.cjs
       - name: Commitar modelos
         run: |
           git config user.name "github-actions[bot]"
