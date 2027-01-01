@@ -1,0 +1,386 @@
+:root{--ink-blue:#2355b9;--practice-good:#067d63;--practice-done:#dff6ef;--canvas-grid:#c3cfe1;--pad-ink:#526c99}
+:root[data-theme=dark]{--ink-blue:#a6c3ff;--practice-good:#73dfbd;--practice-done:#19413e;--canvas-grid:#344967;--pad-ink:#7694c2}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body>header{padding:14px max(20px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center}
+body>header a.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none}
+.header-actions{display:flex;align-items:center;gap:12px}
+.preview-label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.preview-label span{width:7px;height:7px;border-radius:50%;background:#32ab88}
+body>header #theme{width:44px;height:44px;padding:0;font-size:23px;line-height:1}
+.writing-studio .writing-subnav{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;padding:6px max(18px,calc((100% - 1180px)/2));gap:8px}
+.writing-studio .writing-subnav button{min-height:44px;color:var(--muted);display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;font-size:14px}
+.writing-studio .writing-subnav button.active{color:var(--primary)}
+body>.writing-studio{max-width:1220px;padding:26px 20px 38px}
+.writing-title{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+.writing-title h1{font-size:clamp(25px,3.2vw,35px);font-weight:760;letter-spacing:-.045em;line-height:1.16;margin:0}
+.writing-title h1 span{color:var(--primary);font-weight:600;font-size:.66em;margin-left:8px;letter-spacing:0;white-space:nowrap}
+.writing-title p{margin:6px 0 0;font-size:14px}
+.local-status{display:flex;gap:6px;align-items:center;color:var(--practice-good);font-size:12px;white-space:nowrap}
+.local-status svg,.compact-tools svg,.current-character svg,.drawing-tools svg,.stroke-controls svg,.search-wrap svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.script-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 12px}
+body .writing-studio .script-tabs button{display:flex;justify-content:flex-start;align-items:center;gap:13px;padding:13px 16px;min-height:76px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:15px;text-align:left;outline:none;transition:border-color .12s}
+body .writing-studio .script-tabs button.active{border:2px solid var(--primary);padding:12px 15px;background:var(--soft);color:var(--ink)}
+body .writing-studio .script-tabs button:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.script-icon{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--soft);color:var(--primary);font-size:27px!important}
+.script-tabs button.active .script-icon{background:#2857b8;color:#fff}
+.script-label{display:flex;flex-direction:column;min-width:0;gap:4px}
+.script-label strong{font-size:16px;font-weight:720;line-height:1.2}.script-label small{font-size:12px;line-height:1.3}
+.category-band{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 13px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:15px}
+.writing-studio .subtabs{border:none;background:transparent;padding:0;margin:0;gap:5px}
+.writing-studio .subtabs button{background:var(--bg);border-color:var(--line);color:var(--muted);min-height:40px;font-size:13px;padding:8px 12px}
+.writing-studio .subtabs button.active{color:#fff;background:#2857b8;border-color:#2857b8}
+.compact-progress{width:min(330px,100%);display:flex;flex-direction:column;gap:7px;padding:0 2px}
+.compact-progress>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px}
+.compact-progress strong{color:var(--primary);font-size:13px}
+.progress-track{height:6px;border-radius:8px;background:var(--line);overflow:hidden}.progress-track span{display:block;height:100%;width:0%;background:#438cd9;border-radius:8px;transition:width .18s}
+.writing-studio .kanji-categories{padding:0;margin:0;background:none;border:0;flex:1;min-width:0}
+#kanjiCategory{display:block;width:100%;max-width:380px;min-height:42px}
+.kanji-filter-label{display:flex;gap:15px;align-items:baseline;width:100%}.kanji-filter-label label{font-size:13px;margin:0}.kanji-filter-label span{font-size:12px}
+.category-picker{width:100%}.category-picker summary{font-size:13px;color:var(--primary)}.kanji-category-tiles{margin-top:12px}
+body .writing-studio .practice-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start;gap:16px;margin:0}
+body .writing-studio .panel{padding:17px;border-radius:17px;background:var(--card);box-shadow:var(--shadow);min-width:0}
+body .writing-studio .panel h2{font-size:19px;font-weight:720;letter-spacing:-.02em;line-height:1.25;margin:0 0 4px}
+.practice-panel{display:flex;flex-direction:column;gap:13px}
+.practice-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mode-select{display:inline-flex;gap:3px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;margin-top:6px}
+.mode-select button{font-size:12px;padding:5px 10px;min-height:33px;background:transparent;color:var(--muted);border:0;border-radius:8px}
+.mode-select button[aria-pressed=true]{background:var(--soft);color:var(--primary)}
+.compact-tools{display:flex;align-items:center;gap:6px}
+.writing-studio .icon-button{display:grid;place-items:center;width:42px;min-height:42px;height:42px;flex:none;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--primary);border-radius:10px}
+.current-character{display:flex;gap:12px;align-items:center;padding:10px 11px;background:var(--bg);border:1px solid var(--line);border-radius:13px}
+.character-mark{width:66px;height:66px;display:grid;place-items:center;background:var(--soft);color:var(--primary);border-radius:11px;flex:none}
+body .writing-studio .character-mark .target{font-size:44px;line-height:1.1}
+.character-info{min-width:0;flex:1}.character-reading{display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.3}
+.character-reading strong{font-size:18px;color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+.stroke-count{font-size:11px;white-space:nowrap;color:var(--primary);font-weight:650;background:var(--soft);padding:4px 7px;border-radius:7px}
+#status{margin:4px 0 0;font-size:12px;line-height:1.4}
+.drawing-workspace{display:grid;gap:9px}
+body .writing-studio .canvas-wrap{width:min(100%,356px);max-width:none;margin:0 auto;aspect-ratio:1;position:relative;border:1.5px solid var(--line);border-radius:14px;background:var(--writing-surface)}
+.canvas-wrap:before,.canvas-wrap:after{border-color:var(--canvas-grid)}
+.canvas-wrap::before{border-left-style:dashed}
+.canvas-wrap::after{border-top-style:dashed}
+.pad-corner{position:absolute;bottom:8px;right:10px;color:var(--muted);font-size:13px;z-index:0;opacity:.6}
+.writing-studio .hint{font-size:clamp(140px,22vw,230px);color:var(--pad-ink);opacity:.25}
+.writing-studio .stroke-background{stroke:var(--pad-ink);stroke-width:5.5;opacity:.27}
+.writing-studio .stroke-path{stroke:#608bc9;stroke-width:2.2;opacity:.85}
+.writing-studio .stroke-arrow{fill:#467cce}.writing-studio .stroke-index{fill:#2857b8;stroke:var(--writing-surface)}
+.drawing-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:356px;width:100%;margin:auto}
+.drawing-tools button,.stroke-controls button,.practice-navigation button{display:flex;justify-content:center;align-items:center;gap:5px;min-height:39px;font-size:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 6px;line-height:1.2}
+.drawing-tools button svg{width:16px;height:16px}
+.stroke-lesson{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;border-top:1px solid var(--line);padding-top:11px}
+.stroke-text{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.stroke-text strong{font-size:14px}.stroke-text .stroke-help{font-size:12px;line-height:1.35;margin:0!important}
+.stroke-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.stroke-controls button{background:var(--soft);font-size:11px}
+.stroke-controls button svg{width:14px;height:14px}
+.evaluation{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:13px;color:var(--ink);line-height:1.45}
+.evaluation[data-result=good]{background:var(--practice-done);border-color:var(--practice-good)}
+.writing-studio .action-primary{grid-template-columns:1fr 1fr;gap:9px}
+.writing-studio .action-primary button{font-size:14px;min-height:45px}
+.writing-studio .action-primary #done{background:#2857b8;border-color:#2857b8;color:#fff}
+.practice-navigation{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.practice-navigation>span{font-size:12px;color:var(--muted)}
+.writing-studio .advanced-actions{margin:0;padding-top:6px}
+.character-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+body .writing-studio .character-side .panel{margin:0}
+.character-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.character-head p{font-size:12px;margin:3px 0 0}
+.table-total{flex:none;color:var(--primary);font-weight:700;background:var(--soft);padding:6px 10px;border-radius:9px;font-size:13px}
+.table-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,.46fr);gap:8px;margin-bottom:8px}
+.search-wrap{display:flex;align-items:center;gap:6px;border:1px solid var(--line);padding:0 10px;border-radius:10px;background:var(--bg);margin:0;min-width:0}
+.search-wrap svg{width:18px;height:18px;color:var(--muted)}
+.search-wrap input{border:0;background:transparent;min-width:0;padding:10px 0;min-height:42px;font-size:13px;outline:none}
+.search-wrap:focus-within{border-color:var(--primary);box-shadow:0 0 0 2px var(--soft)}
+.table-controls select{min-height:44px;font-size:12px;padding:8px;color:var(--ink)}
+.character-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted);margin:8px 0}
+.character-legend span{display:flex;align-items:center;gap:5px}
+.character-legend i,.progress-detail i{display:inline-block;width:8px;height:8px;background:var(--line);border-radius:50%;flex:none}
+.character-legend span:nth-child(2) i,.dot-done{background:var(--practice-good)!important}
+.character-legend span:nth-child(3) i{background:#4079d1}
+body .writing-studio #characters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-height:470px;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;margin-top:8px;padding:2px;min-width:0}
+body .writing-studio #characters .tile{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;min-height:56px;padding:5px 4px;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.12}
+body .writing-studio #characters .tile>span{font-size:22px;font-weight:600}
+body .writing-studio #characters .tile small{font-size:11px;margin-top:4px;max-width:100%;text-align:center;overflow-wrap:anywhere;color:var(--muted)}
+body .writing-studio #characters .tile.done{background:var(--practice-done);border-color:var(--practice-good)}
+body .writing-studio #characters .tile.active{background:#2857b8;border-color:#2857b8;color:white}
+body .writing-studio #characters .tile.active small{color:#dceaff}
+#empty-characters{font-size:13px;text-align:center;padding:15px}
+.recognition-panel>p,.progress-panel>p{font-size:13px;margin:4px 0 12px}
+body .writing-studio .quiz-target{font-size:42px;width:84px;height:68px;margin:10px auto;padding:4px;background:var(--bg);border-radius:11px;display:grid;place-items:center}
+.writing-studio .recognition-panel .buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.writing-studio .quiz-option{font-size:13px;min-width:0}
+.quiz-next{width:100%;font-size:13px}
+.progress-detail{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 0 12px}
+.progress-detail span{display:flex;gap:7px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;font-size:12px}
+.progress-detail b{margin-left:auto;font-size:15px;color:var(--ink)}
+.progress-panel details{border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--muted)}
+.writing-studio footer{margin-top:22px;border-top:1px solid var(--line);padding:13px 0;color:var(--muted);font-size:12px}
+body.focus-writing .writing-studio .practice-layout{display:block}
+body.focus-writing .character-side,body.focus-writing .writing-title,body.focus-writing .script-tabs,body.focus-writing .category-band{display:none}
+body.focus-writing .practice-panel{max-width:700px;margin:auto}
+body.focus-writing .writing-studio .canvas-wrap{width:min(100%,60dvh,570px)}
+body.focus-writing .drawing-tools{max-width:570px}
+body.focus-writing #expandPad{background:var(--soft)}
+@media(max-width:820px){
+ body>.writing-studio{padding:19px 14px 94px}
+ body .writing-studio .practice-layout{grid-template-columns:1fr}
+ body>header{padding:12px 16px}
+ .writing-studio .writing-subnav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:50;border-top:1px solid var(--line);border-bottom:none;padding:7px 12px calc(7px + env(safe-area-inset-bottom))}
+ .writing-title{margin-bottom:14px}
+ .local-status{display:none}
+ .script-tabs{gap:7px}
+ body .writing-studio .script-tabs button{min-height:70px;padding:9px;gap:7px}
+ body .writing-studio .script-tabs button.active{padding:8px}
+ .script-icon{width:34px;height:34px;font-size:22px!important;border-radius:9px}
+ .script-label strong{font-size:13px}.script-label small{font-size:11px}
+ .category-band{flex-direction:column;align-items:stretch;gap:9px;padding:10px}
+ .compact-progress{width:100%}
+ .writing-studio .subtabs{justify-content:flex-start}
+ body .writing-studio .canvas-wrap{width:min(100%,350px)}
+ body .writing-studio .character-panel{max-height:none}
+ body .writing-studio #characters{max-height:420px}
+ .character-side{gap:12px}
+}
+@media(max-width:460px){
+ body>.writing-studio{padding-inline:10px}
+ body>header{padding-inline:12px}
+ .preview-label{font-size:10px}
+ .preview-label span{display:none}
+ .header-actions{gap:7px}
+ .writing-title h1{font-size:26px}
+ body .writing-studio .script-tabs button{flex-direction:column;align-items:flex-start;gap:5px;min-height:95px}
+ body .writing-studio .script-tabs button .script-label{gap:2px}
+ .script-label strong{font-size:14px}
+ .writing-studio .subtabs{gap:4px}
+ .writing-studio .subtabs button{font-size:12px;padding:6px 9px;min-height:37px}
+ body .writing-studio .panel{padding:12px;gap:10px}
+ .table-controls{grid-template-columns:1fr 116px}
+ .stroke-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stroke-controls button{min-height:40px;font-size:12px}
+ .character-mark{width:58px;height:58px}
+ body .writing-studio .character-mark .target{font-size:38px}
+ .character-reading strong{font-size:16px}
+ .drawing-tools{gap:5px}
+ .drawing-tools button{font-size:11px}
+ .recognition-panel>p,.progress-panel>p{margin:0 0 8px}
+ .writing-subnav button{font-size:12px!important;gap:4px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress-track span{transition:none}}
+body.memory-writing .character-mark{position:relative}
+body.memory-writing .character-mark #target{visibility:hidden}
+body.memory-writing .character-mark::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font-size:32px;font-weight:700}
+#write-panel,#quiz-panel,#progress-panel,#character-panel{scroll-margin-top:84px}
+/* Compact desktop studio: the pad and its tools are visible together. */
+.writing-studio .writing-subnav{grid-template-columns:repeat(4,minmax(0,1fr))}
+body .writing-studio .current-character #status{text-align:left;margin:4px 0 0}
+body.memory-writing #characters .tile.active>span{display:none}
+body.memory-writing #characters .tile.active::before{content:"?";font-size:21px;font-weight:700}
+@media(min-width:1160px){
+ body>.writing-studio{padding-top:20px}
+ .writing-title{margin-bottom:14px}
+ body .writing-studio .script-tabs button{min-height:68px;padding-block:10px}
+ body .writing-studio .script-tabs button.active{padding-block:9px}
+ .category-band{padding-block:8px;margin-bottom:13px}
+ body .writing-studio .practice-panel{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.85fr);
+  grid-template-areas:"head head" "draw current" "draw strokes" "draw evaluation" "draw actions" "navigation navigation" "advanced advanced";
+  align-items:start;gap:11px
+ }
+ .practice-top{grid-area:head}
+ .current-character{grid-area:current;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:start;gap:8px;padding:9px}
+ .character-mark{width:52px;height:52px}
+ body .writing-studio .character-mark .target{font-size:35px}
+ .character-reading{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+ .character-reading strong{font-size:15px;line-height:1.3}
+ .character-info{display:contents}
+ .current-character #status{grid-column:1/-1;font-size:12px}
+ .current-character #speak{grid-column:1/-1;width:100%;height:34px;min-height:34px}
+ .drawing-workspace{grid-area:draw;align-self:start}
+ body .writing-studio .canvas-wrap{width:100%;max-width:410px}
+ .drawing-tools{width:100%;max-width:410px}
+ .drawing-tools button{min-height:42px;flex-wrap:wrap;gap:3px;font-size:11px}
+ .stroke-lesson{grid-area:strokes;padding-top:0;border-top:0}
+ .stroke-text{gap:4px}
+ .stroke-text strong,.stroke-text p{display:block;width:100%}
+ .stroke-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .stroke-controls button{padding:6px 4px;min-height:37px;font-size:11px;line-height:1.3}
+ #evaluation{grid-area:evaluation;padding:8px;font-size:12px}
+ .writing-studio .action-primary{grid-area:actions;grid-template-columns:1fr;gap:6px}
+ .writing-studio .action-primary button{min-height:41px;font-size:13px}
+ .practice-navigation{grid-area:navigation;border-top:1px solid var(--line);padding-top:9px}
+ .advanced-actions{grid-area:advanced}
+ body.focus-writing .writing-studio .practice-panel{max-width:970px;grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr);gap:15px}
+ body.focus-writing .writing-studio .canvas-wrap{max-width:560px}
+ body.focus-writing .drawing-tools{max-width:560px}
+}
+@media(max-width:460px){.writing-studio .writing-subnav button{flex-direction:column;gap:1px!important;font-size:10px!important;line-height:1.2}}
+
+/* Writing studio v2 */
+.writing-title p{font-size:14px}
+body .writing-studio .category-band{gap:14px}
+body .writing-studio #kanjiCategories{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:9px;row-gap:3px;align-items:center}
+body .writing-studio #kanjiCategories[hidden]{display:none!important}
+.kanji-filter-label{display:flex;flex-direction:column;gap:1px}
+.kanji-filter-label .notice{font-size:11px}
+body .writing-studio #kanjiCategory{max-width:none;font-size:13px;min-height:41px}
+.category-picker{grid-column:1/-1}
+.category-picker summary{font-size:12px}
+.detail-panel{min-width:0}
+.detail-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+body .writing-studio .detail-heading h2{margin:0;font-size:19px}
+.detail-heading h3,.related-heading h3{font-size:15px;margin:0;font-weight:720}
+.detail-heading button{font-size:11px;padding:6px 9px;min-height:33px;background:var(--soft);color:var(--primary);border:1px solid var(--line);white-space:normal}
+.detail-heading p{font-size:13px;margin:5px 0 0}
+.detail-hero{display:flex;align-items:center;gap:15px;background:var(--bg);border:1px solid var(--line);padding:13px;border-radius:14px}
+.detail-glyph{width:96px;height:96px;flex:none;background:var(--soft);border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;font-size:57px;line-height:1;font-weight:550;color:var(--primary)}
+.detail-info{min-width:0}
+.detail-type{font-size:12px;font-weight:650;color:var(--primary);margin-bottom:5px}
+.detail-info h3{font-size:19px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.detail-pills{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:9px}
+.detail-pills span{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:4px 7px;font-size:11px;color:var(--muted)}
+.detail-pills .is-done{background:var(--practice-done);color:var(--practice-good);border-color:var(--practice-good)}
+.readings-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.readings-grid>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:10px 12px;border:1px solid var(--line);background:var(--bg);border-radius:10px}
+.readings-grid span{font-size:12px;color:var(--muted)}
+.readings-grid b{font-size:17px;font-weight:650;overflow-wrap:anywhere}
+.related-heading{margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.related-vocab{display:grid;gap:6px}
+.vocab-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0;padding:8px 10px;border:1px solid var(--line);background:var(--bg);border-radius:10px}
+.vocab-copy{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.word-ruby{font-size:20px;font-weight:680;line-height:1.15;text-align:center;color:var(--ink);white-space:nowrap;ruby-position:over}
+.word-ruby rt{font-size:10px;color:var(--primary);font-weight:550}
+.word-meaning{min-width:0;color:var(--muted);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.vocab-row .vocab-train{font-size:11px;flex:none;min-height:34px;padding:6px 9px;background:var(--soft);color:var(--primary);border:1px solid var(--line)}
+.empty-info{font-size:13px;line-height:1.45;margin:5px 0}
+.extra-filter{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px 0}
+.extra-filter label{font-size:12px;margin:0;color:var(--muted);font-weight:650}
+.extra-filter select{width:auto;min-width:130px;font-size:12px;min-height:33px;padding:4px 8px}
+.pen-settings{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;max-width:410px;margin:0 auto;width:100%}
+.pen-colors{display:flex;align-items:center;gap:6px}
+body .writing-studio .swatch{display:block;width:25px;min-width:25px;height:25px;min-height:25px;padding:0;border-radius:50%;border:2px solid var(--card)}
+.swatch-auto{background:var(--ink)!important}.swatch-blue{background:#4389df!important}.swatch-red{background:#db4d62!important}
+body .writing-studio .swatch[aria-pressed=true]{outline:2px solid var(--primary);outline-offset:1px;border-color:var(--card)}
+.pen-width{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);margin:0;flex:1;min-width:95px}
+.pen-width input{padding:0;width:100%;min-width:40px;min-height:28px;height:28px;accent-color:#4389df}
+.save-drawing{font-size:11px;min-height:34px;padding:6px 9px;background:var(--soft);color:var(--primary);border:1px solid var(--line)}
+.speed-control{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11px;color:var(--muted);margin:4px 0}
+.speed-control select{padding:4px 7px;min-height:31px;width:auto;font-size:11px}
+.mode-select button{font-size:12px}
+.word-in-practice{padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.word-practice-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.word-practice-head strong{font-size:15px;line-height:1.3;display:block}
+.word-practice-head small{font-size:12px}
+#word-progress-count{font-size:12px;color:var(--primary);font-weight:650;white-space:nowrap}
+.word-sequence{display:flex;flex-wrap:wrap;gap:7px}
+.word-cell{display:flex;align-items:center;justify-content:center;flex-direction:column;width:50px;height:53px;gap:1px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:3px}
+.word-cell span{font-size:24px;line-height:1.05}.word-cell small{font-size:11px}.word-cell.selected{background:#2857b8;color:white;border-color:#2857b8}.word-cell.selected small{color:#e1ecff}.word-cell.complete:not(.selected){background:var(--practice-done);border-color:var(--practice-good)}
+.word-list{display:grid;gap:7px;margin-top:12px;max-height:520px;overflow-y:auto;scrollbar-width:thin}
+.current-word{border-color:var(--primary);background:var(--soft)}
+#word-result{background:var(--practice-done);border:1px solid var(--practice-good);color:var(--practice-good);font-size:13px;padding:11px;border-radius:10px}
+body[data-writing-view=words] .script-tabs,body[data-writing-view=words] .category-band{display:none}
+body[data-writing-view=words] .writing-title{margin-bottom:15px}
+body[data-writing-view=words] #expandPad{display:none}
+body .writing-studio .evaluation{padding:12px;background:var(--bg);border-color:var(--line)}
+.assessment-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.assessment-score{display:flex;flex-direction:column;gap:2px;padding-right:13px;border-right:1px solid var(--line)}
+.assessment-score strong{color:var(--primary);font-size:30px;line-height:1;font-weight:760}
+.assessment-score small{font-size:11px;color:var(--muted)}
+.assessment-summary{display:flex;flex-direction:column;gap:4px}
+.assessment-summary b{font-size:13px}
+.assessment-summary span{font-size:12px;color:var(--muted)}
+.assessment-help{font-size:12px;margin:11px 0 7px}
+.stroke-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:8px}
+body .writing-studio .stroke-result{display:flex;align-items:center;justify-content:flex-start;gap:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 7px;text-align:left;font-size:11px;line-height:1.25;min-height:36px}
+.stroke-result-num{width:21px;height:21px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;background:#d45367;font-size:11px}.stroke-result.good .stroke-result-num{background:#239578}.stroke-result.missing .stroke-result-num{background:#cb8b25}
+body .writing-studio .stroke-result[aria-pressed=true]{border-color:var(--primary);outline:1px solid var(--primary);background:var(--soft)}
+.assessment-disclaimer{font-size:10.5px;color:var(--muted);line-height:1.4}
+.studio-notice{grid-column:1/-1;padding:9px 11px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:12px;color:var(--ink)}
+.performance-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:11px 0 17px}
+.performance-stats div{display:flex;flex-direction:column;gap:4px;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 9px}
+.performance-stats strong{font-size:21px;color:var(--primary);line-height:1.2}.performance-stats small{font-size:11px;line-height:1.3}
+.attempt-list{display:grid;gap:6px}
+.attempt-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 10px;min-height:38px}
+.attempt-row .attempt-char{font-size:19px;width:28px;color:var(--primary)}
+.attempt-row span{font-size:12px;color:var(--muted);flex:1}
+.score-good{color:var(--practice-good)}.score-retry{color:#dc6473}
+.journal-panel>p,#attempt-empty{font-size:12px;margin:0 0 9px}
+.journal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.journal-item{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.journal-preview{display:block;background:var(--writing-surface);color:var(--ink);width:100%;aspect-ratio:1;padding:7px;border:0}
+.journal-preview svg{display:block;width:100%;height:100%}
+.journal-foot{display:flex;justify-content:space-between;align-items:center;padding:6px;font-size:12px;gap:4px}
+.journal-remove{background:transparent;color:var(--muted);min-height:25px;padding:3px;font-size:10px}
+#detail-panel,#word-panel,#performance-panel,#journal-panel{scroll-margin-top:84px}
+@media(min-width:1160px){
+ body .writing-studio .practice-panel{
+  grid-template-areas:"head head" "draw current" "draw strokes" "draw actions" "evaluation evaluation" "navigation navigation" "advanced advanced";
+  grid-template-rows:auto auto auto auto auto auto auto
+ }
+ body[data-writing-view=words] .writing-studio .practice-panel{
+  grid-template-areas:"head head" "word word" "draw current" "draw strokes" "draw actions" "evaluation evaluation" "navigation navigation" "advanced advanced";
+ }
+ .word-in-practice{grid-area:word}
+ .drawing-workspace{align-self:start}
+ .drawing-tools{gap:6px}
+ .pen-settings{gap:6px;max-width:410px}
+ .current-character #speak{height:31px;min-height:31px}
+ .stroke-controls button{min-height:35px;font-size:11px}
+ .writing-studio .action-primary button{min-height:40px}
+ body .writing-studio .canvas-wrap{max-width:400px}
+ .practice-top{align-items:start}
+}
+@media(max-width:820px){
+ .detail-glyph{width:78px;height:78px;font-size:48px}
+ .detail-info h3{font-size:17px}
+ .vocab-copy{gap:8px}
+ .word-meaning{font-size:12px}
+ body .writing-studio #kanjiCategories{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+ .kanji-filter-label .notice{font-size:10px}
+ .pen-settings{max-width:350px}
+ .word-in-practice{order:0}
+}
+@media(max-width:460px){
+ .detail-hero{gap:10px;padding:10px}
+ .detail-glyph{width:72px;height:72px;font-size:44px}
+ .detail-heading button{font-size:10px;min-height:36px}
+ .word-ruby{font-size:18px}
+ .word-meaning{font-size:11px}
+ .vocab-copy{align-items:flex-start;flex-direction:column;gap:4px}
+ .word-ruby rt{font-size:10px}
+ .pen-settings{gap:6px}
+ .save-drawing{font-size:11px}
+ .stroke-results{grid-template-columns:1fr}
+ .performance-stats{gap:5px}
+ .performance-stats div{padding:7px}
+ .performance-stats strong{font-size:18px}
+ body .writing-studio #kanjiCategories{grid-template-columns:1fr}
+ .kanji-filter-label{flex-direction:row;justify-content:space-between;gap:5px}
+}
+
+/* Theme-aware controls: do not keep old-theme colors during theme switches. */
+.writing-studio .writing-subnav button{background:transparent;color:var(--muted);border:0}
+.writing-studio .writing-subnav button.active{background:var(--soft);color:var(--primary)}
+body>header #theme{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+body .writing-studio .mode-select button{background:transparent;color:var(--muted)}
+body .writing-studio .mode-select button[aria-pressed=true]{background:var(--soft);color:var(--primary)}
+body .writing-studio .compact-tools button,body .writing-studio #speak,body .writing-studio .drawing-tools button,body .writing-studio .practice-navigation button{background:var(--bg);color:var(--ink);border-color:var(--line)}
+body .writing-studio .secondary,body .writing-studio .stroke-controls button,body .writing-studio #assess{background:var(--soft);color:var(--ink);border-color:var(--line)}
+
+/* Integrated writing section: retain global navigation and account controls. */
+.writing-studio .writing-subnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;inset:auto;z-index:1;padding:6px;gap:5px;margin:0 0 17px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.writing-studio .writing-subnav button{padding:8px 5px;min-width:0;min-height:42px;color:var(--muted);background:transparent;transition:none}
+.writing-studio .writing-subnav button.active{background:var(--soft);color:var(--primary);border:0}
+.writing-page>header .brand{flex:1;min-width:0;display:flex;gap:10px;align-items:center;justify-content:flex-start;color:var(--ink)}
+.writing-page>header #offlineStatus{max-width:190px;white-space:normal;text-align:center;line-height:1.25}
+.writing-page>header button[data-go=account]{flex:none;width:44px;padding:0}
+.writing-page>header #theme{flex:none}
+.writing-page>header .wordmark{max-width:100%}
+.writing-studio button,.writing-page>nav button,.writing-page>header button{transition:border-color .15s,box-shadow .15s}
+@media(max-width:959px){body>.writing-studio{padding-bottom:105px}}
+@media(max-width:600px){
+ .writing-studio .writing-subnav{position:relative;inset:auto;grid-template-columns:repeat(4,minmax(0,1fr));padding:5px;gap:3px}
+ .writing-studio .writing-subnav button{flex-direction:row;font-size:clamp(9px,2.75vw,12px)!important;gap:3px!important;min-height:42px}
+ .writing-page>header{gap:7px;flex-wrap:wrap}
+ .writing-page>header #offlineStatus{order:4;flex:1 0 100%;max-width:none;font-size:11px;margin:0;justify-content:center;padding:3px 7px}
+}
