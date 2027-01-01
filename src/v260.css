@@ -8,19 +8,19 @@ body #home .v260-hero{padding:clamp(20px,3vw,34px);border-radius:24px;min-height
 .v260-hero:after{display:none}
 .v260-hero article{position:relative;max-width:73%}
 body #home .v260-hero p{font-size:clamp(14px,1.5vw,17px);max-width:270px;margin:8px 0 18px}
-body #home .v260-heading{margin:22px 0 12px}
+
 .v260-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .v260-stats .panel{display:flex;gap:9px;align-items:center;padding:13px;margin:0;font-size:clamp(12px,1.5vw,16px);border-radius:16px}
 .v260-stat-icon{font-size:22px;color:var(--primary)}
 body .v260-stats small{font-size:11px}
-body #home .shortcuts{margin:0 0 10px}
-body #home .shortcuts button{flex-direction:row;align-items:center;border-radius:17px;min-height:88px;padding:14px 12px}
-body #home .shortcuts svg{padding:10px;width:42px;height:42px;background:var(--softk);color:var(--bluek)}
-body #home .shortcuts button:nth-child(3) svg{background:#393257;color:#c8b5ff}
-body #home .shortcuts button:nth-child(4) svg{background:#204b49;color:#a3ead8}
-body #home .shortcuts button:nth-child(5) svg{background:#543e2e;color:#ffbd78}
-body #home .shortcuts button:nth-child(6) svg{background:#512c41;color:#ffb5cb}
-.v260-more{text-align:right}
+
+
+
+
+
+
+
+
 body #home .v260-goal{display:grid;grid-template-columns:minmax(0,1fr) 82px;align-items:center;gap:14px;border-radius:18px;margin:0}
 .v260-goal>button{grid-column:1/-1}
 .v260-goal h2,.v260-jlpt h2{margin:0 0 9px!important}
@@ -38,7 +38,7 @@ body header .v260-profile{font-size:20px;min-width:40px;padding:7px}
 .v260-content{max-width:760px;margin:auto}
 .v260-content h1{margin:10px 0 18px}
 .v260-content .panel{margin:14px 0}
-.v260-activities{margin-top:20px}
+
 #review-box{text-align:center}
 #review-box .review-word{font-size:clamp(32px,7vw,56px);line-height:2;margin:20px auto}
 .v260-grade,.v260-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
@@ -50,10 +50,76 @@ body header .v260-profile{font-size:20px;min-width:40px;padding:7px}
 #v260-cats img{display:block;width:100%;height:auto;border-radius:8px}
 html[data-reading-size=large] .entry .example-jp{font-size:1.45rem}html[data-reading-size=large] .entry h3{font-size:1.65rem}
 .v260-update{font-size:13px}
-@media(max-width:959px){body #home{display:block}.v260-right{margin-top:18px;gap:12px}body #home .v260-hero{min-height:200px}body #home .shortcuts button{min-height:80px}}
-@media(max-width:500px){body #home .v260-hero{min-height:175px;padding:19px}body #home .v260-hero article{max-width:82%}.v260-stats{gap:7px}.v260-stats .panel{display:grid;justify-items:center;text-align:center;gap:1px;padding:9px 3px}.v260-stat-icon{font-size:18px}body #home .shortcuts{gap:9px}body #home .shortcuts button{gap:7px;padding:11px 8px;font-size:13px;min-height:78px}body #home .shortcuts svg{width:34px;height:34px;padding:7px}body #home .shortcuts small{font-size:11px}body header #offlineStatus{max-width:76px;font-size:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}body header .v260-profile{min-width:32px}}
+@media(max-width:959px){body #home{display:block}.v260-right{margin-top:18px;gap:12px}body #home .v260-hero{min-height:200px}}
+@media(max-width:500px){body #home .v260-hero{min-height:175px;padding:19px}body #home .v260-hero article{max-width:82%}.v260-stats{gap:7px}.v260-stats .panel{display:grid;justify-items:center;text-align:center;gap:1px;padding:9px 3px}.v260-stat-icon{font-size:18px}body header #offlineStatus{max-width:76px;font-size:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}body header .v260-profile{min-width:32px}}
 /* Keep all six established destinations accessible, including writing and favorites. */
 @media(max-width:959px){body>nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}body>nav button{font-size:clamp(9px,2.6vw,12px);min-width:0;overflow:hidden;padding:5px 0}body>nav svg{width:19px;height:19px}}
 @media(min-width:960px){body>nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
 #account .v260-personal label{margin-top:12px;display:block}
 #account .v260-personal input,#account .v260-personal select{width:100%}
+
+/* Shared learning cards: the same layout, icons and palette in both menus. */
+.learning-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}
+body #home .learning-heading h2{margin:0;font-size:19px}
+body #home .learning-heading .learning-more{
+  background:transparent;color:var(--primary);border:1px solid var(--line);
+  border-radius:10px;padding:7px 12px;min-height:40px;font-size:12px;white-space:nowrap
+}
+body #home .learning-heading .learning-more:hover{background:var(--soft);filter:none;border-color:var(--primary)}
+.learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-auto-rows:1fr}
+body :is(#home,#activities) .learning-card{
+  --icon-bg:var(--soft);--icon-ink:var(--primary);
+  width:100%;min-width:0;min-height:90px;padding:15px;
+  display:grid;grid-template-columns:46px minmax(0,1fr) 12px;align-items:center;justify-content:start;gap:12px;
+  background:var(--card);color:var(--ink);border:1px solid var(--line);
+  border-radius:16px;text-align:left;font:600 14px/1.25 system-ui;box-shadow:var(--shadow);
+  transition:border-color .15s,background-color .15s,box-shadow .15s;
+}
+body :is(#home,#activities) .learning-card:hover{filter:none;border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+body :is(#home,#activities) .learning-card:active{background:var(--soft)}
+body :is(#home,#activities) .learning-card>svg{
+  display:block;width:46px;height:46px;padding:11px;background:var(--icon-bg);color:var(--icon-ink);border-radius:13px
+}
+.learning-card::after{content:"";width:7px;height:7px;border-top:1.7px solid var(--muted);border-right:1.7px solid var(--muted);transform:rotate(45deg);justify-self:center}
+.learning-copy{display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:break-word}
+.learning-copy strong{display:block;font-size:15px;font-weight:700;line-height:1.3}
+body :is(#home,#activities) .learning-copy small{display:block;font:400 12.5px/1.4 system-ui;margin:0;color:var(--muted)}
+.learning-card[data-go=interativo]{--tile-light:#eee8ff;--tile-light-ink:#6844aa;--tile-dark:#393257;--tile-dark-ink:#d1bfff}
+.learning-card[data-go=write]{--tile-light:#dcf2ec;--tile-light-ink:#19715e;--tile-dark:#204b49;--tile-dark-ink:#a3ead8}
+.learning-card[data-go=review]{--tile-light:#fff0dc;--tile-light-ink:#975512;--tile-dark:#543e2e;--tile-dark-ink:#ffbd78}
+.learning-card[data-go=fav]{--tile-light:#fce6ed;--tile-light-ink:#a53b60;--tile-dark:#512c41;--tile-dark-ink:#ffb5cb}
+.learning-card[data-go=grammar]{--tile-light:#e2edff;--tile-light-ink:#315fa8;--tile-dark:#263e65;--tile-dark-ink:#b1cbff}
+.learning-card[data-go=order]{--tile-light:#e3edfa;--tile-light-ink:#385f8f;--tile-dark:#2a405c;--tile-dark-ink:#b6d5f7}
+.learning-card[data-go=quiz]{--tile-light:#fff0dc;--tile-light-ink:#975512;--tile-dark:#543e2e;--tile-dark-ink:#ffbd78}
+html[data-theme=light] body :is(#home,#activities) .learning-card{--icon-bg:var(--tile-light,var(--soft));--icon-ink:var(--tile-light-ink,var(--primary))}
+html[data-theme=dark] body :is(#home,#activities) .learning-card{--icon-bg:var(--tile-dark,var(--soft));--icon-ink:var(--tile-dark-ink,var(--primary))}
+
+#activities.v260-content{max-width:920px}
+.activity-header{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:24px}
+#activities .activity-header h1{margin:0;font-size:clamp(27px,3.4vw,36px)}
+.activity-back{font-size:13px;padding:8px 13px}
+.activity-group+ .activity-group{margin-top:26px}
+#activities .activity-group h2{font-size:17px;line-height:1.35;letter-spacing:-.02em;margin:0 0 12px}
+body #activities .learning-card{min-height:96px;padding:16px}
+#activities .learning-card .learning-copy strong{font-size:16px}
+#activities .learning-check .learning-card:last-child{grid-column:1/-1}
+
+@media(max-width:560px){
+  .learning-grid{gap:9px}
+  body #home .learning-card{grid-template-columns:36px minmax(0,1fr);padding:11px 9px;gap:8px;min-height:90px;border-radius:14px}
+  body #home .learning-card>svg{width:36px;height:36px;padding:8px;border-radius:10px}
+  body #home .learning-card::after{display:none}
+  body #home .learning-copy strong{font-size:13.5px}
+  body #home .learning-copy small{font-size:11.5px}
+  #activities .learning-grid{grid-template-columns:1fr;grid-auto-rows:auto}
+  body #activities .learning-card{min-height:82px;padding:12px;grid-template-columns:42px minmax(0,1fr) 12px;gap:12px}
+  body #activities .learning-card>svg{width:42px;height:42px;padding:10px}
+  .activity-header{gap:12px;margin-bottom:20px}
+  .activity-group+ .activity-group{margin-top:22px}
+}
+@media(max-width:359px){
+  .learning-home{grid-template-columns:1fr;grid-auto-rows:auto}
+  body #home .learning-card{grid-template-columns:36px minmax(0,1fr) 12px;min-height:68px;padding:10px 12px}
+  body #home .learning-card::after{display:block}
+}
+@media(prefers-reduced-motion:reduce){body :is(#home,#activities) .learning-card{transition:none}}

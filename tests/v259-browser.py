@@ -24,6 +24,32 @@ def nav(page, name, mobile):
     page.locator(f'nav button[data-go="{name}"]').click()
     page.wait_for_function("document.documentElement.scrollWidth <= innerWidth + 2")
 
+def check_learning_cards(page, screen, theme):
+    cards = page.locator(f'#{screen} .learning-card')
+    expect(cards).to_have_count(6 if screen == 'home' else 7)
+    expected_bg = 'rgb(255, 255, 255)' if theme == 'light' else 'rgb(29, 41, 61)'
+    for card in cards.all():
+        assert card.evaluate(r'''(el, bg) => {
+            const title = el.querySelector('strong'), desc = el.querySelector('small');
+            const icon = el.querySelector('svg'), copy = el.querySelector('.learning-copy');
+            const r = el.getBoundingClientRect(), d = desc.getBoundingClientRect();
+            const t = title.getBoundingClientRect(), i = icon.getBoundingClientRect();
+            const luminance = color => color.match(/[\d.]+/g).slice(0,3).map(Number)
+                .map(c => { c /= 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; })
+                .reduce((sum,v,j) => sum + v * [.2126,.7152,.0722][j],0);
+            const contrast = (a,b) => (Math.max(luminance(a),luminance(b)) + .05) / (Math.min(luminance(a),luminance(b)) + .05);
+            const iconStyle = getComputedStyle(icon);
+            return getComputedStyle(el).backgroundColor === bg
+                && contrast(getComputedStyle(title).color, bg) >= 4.5
+                && contrast(getComputedStyle(desc).color, bg) >= 4.5
+                && contrast(iconStyle.color, iconStyle.backgroundColor) >= 3
+                && i.right <= t.left && t.bottom <= d.top
+                && d.bottom <= r.bottom && copy.scrollWidth <= copy.clientWidth + 1
+                && r.right <= innerWidth + 1;
+        }''', expected_bg), (screen, theme, card.inner_text())
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+
+
 try:
     time.sleep(1)
     with sync_playwright() as p:
@@ -58,10 +84,27 @@ try:
                     page.evaluate("window.scrollTo(0,0)")
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
                     assert page.locator('.brand').bounding_box()['y'] >= 0
+                    check_learning_cards(page, 'home', page.locator('html').get_attribute('data-theme'))
                     page.screenshot(path=str(OUTPUT / f'inicio-{width}.png'))
                     page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
                     page.wait_for_function("document.querySelector('#dailyCard').getBoundingClientRect().bottom <= document.querySelector('nav').getBoundingClientRect().top")
                 page.evaluate("window.scrollTo(0,0)")
+            # Both menus must share the app theme, readable text and aligned cards.
+            original_theme = page.locator('html').get_attribute('data-theme')
+            for theme in ('light', 'dark'):
+                if page.locator('html').get_attribute('data-theme') != theme:
+                    page.locator('#theme').click()
+                check_learning_cards(page, 'home', theme)
+                page.locator('#home .learning-heading').scroll_into_view_if_needed()
+                page.locator('#home .learning-home').screenshot(path=str(OUTPUT / f'aprender-{theme}-{"mobile" if mobile else "desktop"}.png'))
+                page.locator('#home button[data-go="activities"]').click()
+                expect(page.locator('#activity-learn')).to_be_visible()
+                expect(page.locator('#activity-review')).to_be_visible()
+                check_learning_cards(page, 'activities', theme)
+                page.screenshot(path=str(OUTPUT / f'atividades-{theme}-{"mobile" if mobile else "desktop"}.png'))
+                page.locator('#activities button[data-go="home"]').click()
+            if page.locator('html').get_attribute('data-theme') != original_theme:
+                page.locator('#theme').click()
             page.locator('#home button[data-go="review"]').click()
             expect(page.locator('#review-answer')).to_be_visible()
             page.locator('#review-answer').click()
