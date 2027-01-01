@@ -216,3 +216,26 @@ body>header .brand-dot{width:6px;height:6px;border-radius:50%;margin-bottom:1px;
 body .entry .example-jp,body #study #c-example span[lang=ja]{font-size:1.15rem;line-height:2.25;line-break:strict;overflow-wrap:anywhere;color:var(--inkk)}
 .example-jp ruby,#c-example ruby{ruby-position:over;ruby-align:space-around}
 body .example-jp rt,body #c-example rt{font-size:.59em;font-weight:500;color:var(--bluek)}
+
+/* Café Japanese — thematic scenes and three practice modes. */
+body #study .cafe-heading{margin-bottom:12px}
+body #study .cafe-heading p{margin:3px 0 0;color:var(--muted);font-size:13px}
+body #study .cafe-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:12px;padding:14px;margin:0 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+body #study .cafe-toolbar label{display:grid;gap:5px;margin:0;color:var(--ink);font-size:12px;font-weight:700;min-width:0}
+body #study .cafe-toolbar select{width:100%;min-width:0;min-height:42px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:14px}
+body #study #c-best{align-self:center;margin:0;padding:4px 8px;color:var(--primary);font-size:13px;font-weight:650;text-align:center;white-space:nowrap}
+body #study #c-answers button{overflow-wrap:anywhere;min-width:0;min-height:48px}
+body #study #c-answers button.correct{outline:2px solid #36a68e;opacity:1;background:var(--soft);color:var(--ink)}
+body #study #c-answers button.wrong{outline:2px solid #db6178;opacity:1}
+body #study #c-quiz-listen{margin-top:8px}
+body #study #c-pins[data-picture-quiz="true"] button:disabled{visibility:visible}
+body #study #c-pins[data-picture-quiz="true"] button.correct span{background:#0c806a;color:#fff;border-color:#c4f2e4;box-shadow:0 0 0 6px #6de8bc66}
+body #study #c-pins[data-picture-quiz="true"] button.wrong span{background:#b94862;color:#fff;border-color:#ffd6dd}
+body #study #c-pins[data-picture-quiz="true"] button:disabled:not(.correct):not(.wrong){opacity:.45}
+body #study #c-answers button:disabled:not(.correct):not(.wrong){opacity:.55}
+@media(max-width:600px){
+ body #study .cafe-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px}
+ body #study .cafe-toolbar #c-best{grid-column:1/-1;text-align:left;padding:0 2px;font-size:12px}
+ body #study .cafe-toolbar select{font-size:12px;padding:7px 4px}
+ body #study #c-answers{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
