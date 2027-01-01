@@ -231,3 +231,6 @@ try:
     print('Desktop e celular: migração, busca, favoritos, Café, prática e cache offline OK')
 finally:
     server.terminate()
+
+# Also run the dedicated writing-studio checks on both viewport sizes.
+subprocess.run([sys.executable, str(ROOT / 'tests/writing-studio-browser.py')], check=True)
