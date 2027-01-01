@@ -131,6 +131,27 @@ try:
             expect(lesson.locator('.line')).to_have_count(8)
             expect(lesson.locator('#vid')).to_have_attribute('src', re.compile('^blob:'))
             expect(lesson.locator('#episodes')).to_have_value('10')
+            initial_theme = page.locator('html').get_attribute('data-theme')
+            root = lesson.locator('html')
+            expect(root).to_have_attribute('data-theme', initial_theme)
+            source = lesson.locator('#vid').get_attribute('src')
+            page.wait_for_function("document.querySelector('#interativo iframe').contentDocument.querySelector('video').readyState >= 1")
+            lesson.locator('#vid').evaluate('el => { el.pause(); el.currentTime = 8 }')
+            lesson.locator('#speed').select_option('.75')
+            for theme in ('light', 'dark'):
+                if page.locator('html').get_attribute('data-theme') != theme:
+                    page.locator('#theme').click()
+                expect(root).to_have_attribute('data-theme', theme)
+                assert lesson.locator('body').evaluate('el => getComputedStyle(el).backgroundColor') == page.locator('body').evaluate('el => getComputedStyle(el).backgroundColor')
+                assert lesson.locator('html').evaluate('el => getComputedStyle(el).colorScheme') == theme
+                expect(lesson.locator('#episodes')).to_have_value('10')
+                expect(lesson.locator('#vid')).to_have_attribute('src', source)
+                assert lesson.locator('#vid').evaluate('el => el.paused && Math.abs(el.currentTime - 8) < .1 && el.playbackRate === .75')
+                page.screenshot(path=str(OUTPUT / f'interativo-{theme}-{"mobile" if mobile else "desktop"}.png'))
+            if page.locator('html').get_attribute('data-theme') != initial_theme:
+                page.locator('#theme').click()
+            expect(root).to_have_attribute('data-theme', initial_theme)
+            lesson.locator('#speed').select_option('1')
             lesson.locator('#episodes').select_option('1')
             expect(lesson.locator('.line').first).to_contain_text('駅')
             expect(lesson.locator('#vid')).to_have_attribute('src', re.compile('^blob:'))

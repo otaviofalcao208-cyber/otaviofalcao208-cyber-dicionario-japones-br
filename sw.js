@@ -1,6 +1,6 @@
 /* Kotoba v258 — versioned, transactionally prepared offline bundle.
    No HTML rewriting or automatic dictionary mutation. */
-const CACHE='kotoba-offline-v259-2544bf8737f0';
+const CACHE='kotoba-offline-v259-3d9b508a2cfd';
 const ROOT=new URL('./',self.location.href);
 const CORE=[
  './src/abertura.css','./src/v260.css','./src/v260.js','./atualizar.html',
