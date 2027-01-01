@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="kotoba-build" content="v260">
+<title>Atualizar Kotoba</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1221;color:#eef5ff;font:16px/1.5 system-ui;margin:0;min-height:100vh;display:grid;place-items:center;padding:20px}main{width:min(440px,100%);padding:28px;background:#17243a;border:1px solid #2b3c58;border-radius:24px}img{width:70px;height:70px;border-radius:18px}h1{font-size:25px}p{color:#bbcbe4}button,a{display:block;margin-top:15px;padding:13px;border:0;border-radius:12px;text-align:center;text-decoration:none;font:600 15px system-ui}button{width:100%;background:#4077e6;color:white;cursor:pointer}button:disabled{opacity:.6}a{background:#233655;color:#aaccff}
+</style>
+</head>
+<body>
+<main><img src="./icons/neko-192.png" alt=""><h1>Atualizar Kotoba</h1><p>Instale a versão web mais recente sem excluir favoritos, palavras ou progresso.</p><p id="status" role="status">Conecte-se à internet e toque abaixo.</p><button id="update">Atualizar agora</button><a href="./index.html#home">Voltar ao Kotoba</a></main>
+<script>
+(()=>{const button=document.getElementById('update'),status=document.getElementById('status');
+const say=t=>status.textContent=t;
+const timeout=(p,ms)=>Promise.race([p,new Promise((_,reject)=>setTimeout(()=>reject(Error('Tempo de atualização excedido. Tente novamente com internet.')),ms))]);
+const waitState=w=>new Promise((resolve,reject)=>{function test(){if(['installed','activated','redundant'].includes(w.state)){w.removeEventListener('statechange',test);w.state==='redundant'?reject(Error('Falha ao instalar a versão.')):resolve()}}w.addEventListener('statechange',test);test()});
+button.onclick=async()=>{button.disabled=true;try{
+if(!('serviceWorker' in navigator)||!isSecureContext)throw Error('Abra este endereço no Chrome ou Edge via HTTPS.');
+if(!navigator.onLine)throw Error('Sem conexão. Seus dados continuam salvos.');
+say('Verificando a versão disponível…');
+const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+await reg.update();
+say('Preparando os arquivos da nova versão…');
+if(reg.installing)await timeout(waitState(reg.installing),120000);
+const waiting=reg.waiting;
+if(waiting){say('Ativando a atualização…');await timeout(new Promise((resolve,reject)=>{
+function state(){if(waiting.state==='activated'){waiting.removeEventListener('statechange',state);resolve()}else if(waiting.state==='redundant'){waiting.removeEventListener('statechange',state);reject(Error('Não foi possível ativar.'))}}
+waiting.addEventListener('statechange',state);waiting.postMessage({type:'SKIP_WAITING'});state()
+}),60000)}
+await timeout(navigator.serviceWorker.ready,60000);
+say('Arquivos atualizados. Abrindo o Kotoba…');
+location.replace('./index.html?versao=260#home');
+}catch(e){say(e.message);button.disabled=false}};
+})();
+</script>
+</body></html>

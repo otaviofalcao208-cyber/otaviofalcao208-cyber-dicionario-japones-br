@@ -1,9 +1,10 @@
 /* Kotoba v258 — versioned, transactionally prepared offline bundle.
    No HTML rewriting or automatic dictionary mutation. */
-const CACHE='kotoba-offline-v259-3a04a17ab10f';
+const CACHE='kotoba-offline-v259-2544bf8737f0';
 const ROOT=new URL('./',self.location.href);
 const CORE=[
- './src/abertura.css',
+ './src/abertura.css','./src/v260.css','./src/v260.js','./atualizar.html',
+ './mascotes/00-original.png','./mascotes/01-piscando.png','./mascotes/02-professor.png','./mascotes/03-sakura.png','./mascotes/04-leitor.png','./mascotes/05-aceno.png','./mascotes/06-fones.png','./mascotes/07-matcha.png','./mascotes/08-hachimaki.png',
  './src/interativo/player.html','./index.html','./pratica.html','./manifest.webmanifest',
  './src/android-bridge.js','./src/theme.css','./src/practice.css','./src/model.js','./src/store.js',
  './src/app.js','./src/backup.js','./src/cafe.js','./src/blue.css','./src/copy.js','./src/nav.js','./src/sync.js','./src/offline.js','./src/practice.js',
@@ -34,6 +35,7 @@ self.addEventListener('fetch',event=>{
   const cache=await caches.open(CACHE);
   const clean=new URL(url.href);clean.search='';clean.hash='';
   if(req.mode==='navigate'){
+   if(clean.href===new URL('./atualizar.html',ROOT).href){try{return await fetch(new Request(req,{cache:'no-store'}))}catch{return await cache.match(clean)||Response.error()}}
    if(clean.href===new URL('./src/interativo/player.html',ROOT).href)return await cache.match(clean)||await fetch(req);
    const page=clean.pathname.endsWith('/pratica.html')?new URL('./pratica.html',ROOT):new URL('./index.html',ROOT);
    // HTML and its JS are an atomic version. The worker updates independently.

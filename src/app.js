@@ -12,7 +12,7 @@ function refresh(){
  sortedJp=[...words].sort(sortJapanese);sortedPt=[...words].sort(sortPortuguese);readingLexicon=null;
  const categories=[...new Set(words.map(w=>w.category))].sort(ptCollator.compare);
  for(const id of ['category','catEdit']){const e=$(id),prev=e.value,opts=id==='category'?['',...categories]:categories;e.replaceChildren(...opts.map(v=>new Option(v||'Todas as categorias',v)));if(opts.includes(prev))e.value=prev}
- $('count').textContent=words.length.toLocaleString('pt-BR');window.refreshCafe?.();if(!$('dictionary').classList.contains('hidden'))render();
+ $('count').textContent=words.length.toLocaleString('pt-BR');window.refreshCafe?.();window.Kotoba260?.dashboard();if(!$('dictionary').classList.contains('hidden'))render();
 }
 let refreshTimer;window.addEventListener('kotoba-state',()=>{clearTimeout(refreshTimer);refreshTimer=setTimeout(refresh,20)});
 window.addEventListener('kotoba-storage',e=>notify(e.detail.msg));
@@ -21,7 +21,7 @@ async function init(){
   await Store.ready;window.aberturaKotoba?.(.22);
   const [r,l]=await Promise.all([fetch('./data/catalog-v258.json'),fetch('./jlpt-niveis-v111.json')]);if(!r.ok)throw Error('Catálogo indisponível');window.aberturaKotoba?.(.52);catalog=await r.json();if(!Array.isArray(catalog)||catalog.length<8000)throw Error('Catálogo inválido');
   if(l.ok)jlpt=M.jlptIndex(await l.json());window.aberturaKotoba?.(.76);const migrated=await Store.migrate(catalog,jlpt);
-  loaded=true;window.kotobaWordsLoadedV200=true;refresh();window.aberturaKotoba?.(1);notify(migrated?'':'Catálogo pronto, mas os dados pessoais não foram persistidos. Exporte um backup antes de fechar.');
+  loaded=true;window.kotobaWordsLoadedV200=true;refresh();window.Kotoba260?.loaded();window.aberturaKotoba?.(1);notify(migrated?'':'Catálogo pronto, mas os dados pessoais não foram persistidos. Exporte um backup antes de fechar.');
  }catch(error){window.aberturaKotoba?.('erro');$('entries').textContent='Não foi possível carregar o catálogo. Conecte-se e atualize a página. Seus dados locais foram preservados.';notify(error.message);console.error(error)}
 }
 function kotobaKanaRomaji(input){

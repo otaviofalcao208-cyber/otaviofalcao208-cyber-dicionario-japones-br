@@ -1,0 +1,59 @@
+/* Kotoba v260 dashboard. Existing navigation, dictionary and Café remain in place. */
+body #home{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start}
+body #home.hidden{display:none!important}
+.v260-left,.v260-right{min-width:0}
+.v260-right{display:flex;flex-direction:column;gap:14px}
+body #home .v260-hero{padding:clamp(20px,3vw,34px);border-radius:24px;min-height:235px;align-items:flex-start}
+.v260-hero>svg{position:absolute;right:0;bottom:0;width:67%;height:100%;z-index:-1}
+.v260-hero:after{display:none}
+.v260-hero article{position:relative;max-width:73%}
+body #home .v260-hero p{font-size:clamp(14px,1.5vw,17px);max-width:270px;margin:8px 0 18px}
+body #home .v260-heading{margin:22px 0 12px}
+.v260-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.v260-stats .panel{display:flex;gap:9px;align-items:center;padding:13px;margin:0;font-size:clamp(12px,1.5vw,16px);border-radius:16px}
+.v260-stat-icon{font-size:22px;color:var(--primary)}
+body .v260-stats small{font-size:11px}
+body #home .shortcuts{margin:0 0 10px}
+body #home .shortcuts button{flex-direction:row;align-items:center;border-radius:17px;min-height:88px;padding:14px 12px}
+body #home .shortcuts svg{padding:10px;width:42px;height:42px;background:var(--softk);color:var(--bluek)}
+body #home .shortcuts button:nth-child(3) svg{background:#393257;color:#c8b5ff}
+body #home .shortcuts button:nth-child(4) svg{background:#204b49;color:#a3ead8}
+body #home .shortcuts button:nth-child(5) svg{background:#543e2e;color:#ffbd78}
+body #home .shortcuts button:nth-child(6) svg{background:#512c41;color:#ffb5cb}
+.v260-more{text-align:right}
+body #home .v260-goal{display:grid;grid-template-columns:minmax(0,1fr) 82px;align-items:center;gap:14px;border-radius:18px;margin:0}
+.v260-goal>button{grid-column:1/-1}
+.v260-goal h2,.v260-jlpt h2{margin:0 0 9px!important}
+.v260-ring{border-radius:50%;width:82px;height:82px;background:conic-gradient(#56dfbb var(--p),var(--line) 0);padding:7px}
+.v260-ring b{display:grid;place-items:center;height:100%;border-radius:50%;background:var(--card);font-size:18px}
+body #home .v260-jlpt{margin:0;border-radius:18px}
+body #home #levels{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
+body #home #levels button{display:grid;grid-template-columns:34px minmax(0,1fr) 36px;font-size:15px;min-height:38px;padding:7px 0;background:none;border:0;color:var(--ink);align-items:center}
+body #home #levels small{text-align:right;font-size:12px}
+.v260-meter{background:var(--line);height:7px;border-radius:9px;overflow:hidden}
+.v260-meter span{display:block;height:100%;background:var(--primary);border-radius:9px}
+body #home .v260-right>.row{margin:4px 0 -8px;min-height:0}
+body #home .v260-right>.daily{margin:0}
+body header .v260-profile{font-size:20px;min-width:40px;padding:7px}
+.v260-content{max-width:760px;margin:auto}
+.v260-content h1{margin:10px 0 18px}
+.v260-content .panel{margin:14px 0}
+.v260-activities{margin-top:20px}
+#review-box{text-align:center}
+#review-box .review-word{font-size:clamp(32px,7vw,56px);line-height:2;margin:20px auto}
+.v260-grade,.v260-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.v260-grade button,.v260-choices button{white-space:normal;min-height:48px;overflow-wrap:anywhere}
+#review-box [hidden],#quiz-box [hidden],#order-box [hidden]{display:none!important}
+#v260-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;margin:14px 0}
+#v260-cats button{background:var(--soft);padding:4px;border:2px solid transparent;border-radius:12px}
+#v260-cats button[aria-pressed=true]{border-color:#079963}
+#v260-cats img{display:block;width:100%;height:auto;border-radius:8px}
+html[data-reading-size=large] .entry .example-jp{font-size:1.45rem}html[data-reading-size=large] .entry h3{font-size:1.65rem}
+.v260-update{font-size:13px}
+@media(max-width:959px){body #home{display:block}.v260-right{margin-top:18px;gap:12px}body #home .v260-hero{min-height:200px}body #home .shortcuts button{min-height:80px}}
+@media(max-width:500px){body #home .v260-hero{min-height:175px;padding:19px}body #home .v260-hero article{max-width:82%}.v260-stats{gap:7px}.v260-stats .panel{display:grid;justify-items:center;text-align:center;gap:1px;padding:9px 3px}.v260-stat-icon{font-size:18px}body #home .shortcuts{gap:9px}body #home .shortcuts button{gap:7px;padding:11px 8px;font-size:13px;min-height:78px}body #home .shortcuts svg{width:34px;height:34px;padding:7px}body #home .shortcuts small{font-size:11px}body header #offlineStatus{max-width:76px;font-size:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}body header .v260-profile{min-width:32px}}
+/* Keep all six established destinations accessible, including writing and favorites. */
+@media(max-width:959px){body>nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}body>nav button{font-size:clamp(9px,2.6vw,12px);min-width:0;overflow:hidden;padding:5px 0}body>nav svg{width:19px;height:19px}}
+@media(min-width:960px){body>nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+#account .v260-personal label{margin-top:12px;display:block}
+#account .v260-personal input,#account .v260-personal select{width:100%}

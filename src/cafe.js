@@ -76,6 +76,6 @@ $('answers').onclick=e=>{
 };
 $('toggle').onclick=()=>{quiz=!quiz;turn=score=0;scene()};
 $('prev').onclick=()=>{i=(i+5)%6;scene()};$('next').onclick=()=>{i=(i+1)%6;scene()};
-$('advance').onclick=()=>{if(turn===5)quiz=false;else{turn++;i=(i+1)%6}scene()};
+$('advance').onclick=()=>{if(turn===5){window.Kotoba260?.activity('cafe','quiz');quiz=false}else{turn++;i=(i+1)%6}scene()};
 scene();
 })();

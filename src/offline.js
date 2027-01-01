@@ -16,7 +16,10 @@
   if(native){show('Offline pronto · arquivos no aplicativo');return}
   try{
    if(!('serviceWorker'in navigator)||!isSecureContext)throw Error('Abra por HTTPS ou localhost');
-   show('Preparando arquivos offline…');registration=await navigator.serviceWorker.register('./sw.js');
+   show('Preparando arquivos offline…');registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+   registration.update().catch(()=>{});
+   const offer=()=>{if(!registration.waiting)return;show('Nova versão disponível');if(detail){const link=document.createElement('a');link.href='./atualizar.html';link.textContent=' Atualizar agora';detail.append(link)}};
+   registration.addEventListener('updatefound',()=>{const incoming=registration.installing;incoming?.addEventListener('statechange',()=>{if(incoming.state==='installed')offer()})});
    const ready=await timeout(navigator.serviceWorker.ready,60000);
    const worker=ready.active;if(!worker)throw Error('Cache ainda incompleto');
    let result;
@@ -40,7 +43,7 @@
    }
    if(!result?.ok)throw Error('Arquivos ainda incompletos. Atualize quando estiver conectado');
    checked=true;show(navigator.onLine?'Offline pronto':'Modo offline ativo');
-   if(registration.waiting){show('Nova versão disponível. Feche e reabra as abas para atualizar.')}
+   if(registration.waiting)offer();
   }catch(e){show('Offline: '+e.message,true)}
  }
  if(prepare)prepare.onclick=verify;

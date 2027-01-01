@@ -1,7 +1,7 @@
 (()=>{
  const practice=!!document.getElementById('pad');
  const links=document.querySelectorAll('[data-go]');
- const pages=['home','dictionary','study','interativo','account','backup'];
+ const pages=['home','dictionary','study','interativo','account','backup','review','activities','grammar','quiz','order','missions'];
  function active(key){links.forEach(b=>{const yes=b.dataset.go===key;b.classList.toggle('active',yes);if(yes)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
  function route(){
  if(practice){active('write');return}
@@ -29,7 +29,7 @@
  window.kotobaVisibleLimitV200=10;
  if(loaded)render();
  }
- window.scrollTo(0,0);
+ window.Kotoba260?.route(page);window.scrollTo(0,0);
  }
  function visit(key,level=''){
  if(key==='write'){if(!practice)location.href='./pratica.html';return}

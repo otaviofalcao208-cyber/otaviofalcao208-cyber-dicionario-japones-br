@@ -113,6 +113,7 @@ function icon(){
  play.ariaLabel=v.paused?'Reproduzir':'Pausar';play.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(v.paused?'M6 3L21 12L6 21Z':'M5 4h5v16H5zM14 4h5v16h-5z')+'"/></svg>'
 }
 v.onpause=v.onplay=icon
+v.addEventListener("ended",()=>{if(parent!==window)parent.postMessage({type:"kotoba-episode-completed",episode:Number(ep.value)+1},location.origin)})
 play.onclick=v.onclick=()=>{if(!v.hasAttribute('src'))return;if(!v.paused)v.pause();else if(!stop&&mode.selectedIndex)jump(v.ended?0:idx,v.ended?0:k);else v.play()}
 $('back').onclick=()=>jump(Math.max(0,idx-1),0)
 $('next').onclick=()=>jump(Math.min(7,idx+1),0)
