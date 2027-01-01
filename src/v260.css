@@ -14,13 +14,6 @@ body #home .v260-hero p{font-size:clamp(14px,1.5vw,17px);max-width:270px;margin:
 .v260-stat-icon{font-size:22px;color:var(--primary)}
 body .v260-stats small{font-size:11px}
 
-
-
-
-
-
-
-
 body #home .v260-goal{display:grid;grid-template-columns:minmax(0,1fr) 82px;align-items:center;gap:14px;border-radius:18px;margin:0}
 .v260-goal>button{grid-column:1/-1}
 .v260-goal h2,.v260-jlpt h2{margin:0 0 9px!important}
@@ -73,7 +66,7 @@ body :is(#home,#activities) .learning-card{
   display:grid;grid-template-columns:46px minmax(0,1fr) 12px;align-items:center;justify-content:start;gap:12px;
   background:var(--card);color:var(--ink);border:1px solid var(--line);
   border-radius:16px;text-align:left;font:600 14px/1.25 system-ui;box-shadow:var(--shadow);
-  transition:border-color .15s,background-color .15s,box-shadow .15s;
+  transition:border-color .15s,box-shadow .15s;
 }
 body :is(#home,#activities) .learning-card:hover{filter:none;border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
 body :is(#home,#activities) .learning-card:active{background:var(--soft)}
