@@ -1,13 +1,13 @@
 /* Kotoba v258 — versioned, transactionally prepared offline bundle.
    No HTML rewriting or automatic dictionary mutation. */
-const CACHE='kotoba-offline-v259-34b0def52ac5';
+const CACHE='kotoba-offline-v259-2a39ec7019ff';
 const ROOT=new URL('./',self.location.href);
 const CORE=[
  './src/abertura.css','./src/v260.css','./src/v260.js','./atualizar.html',
  './mascotes/00-original.png','./mascotes/01-piscando.png','./mascotes/02-professor.png','./mascotes/03-sakura.png','./mascotes/04-leitor.png','./mascotes/05-aceno.png','./mascotes/06-fones.png','./mascotes/07-matcha.png','./mascotes/08-hachimaki.png',
  './src/interativo/player.html','./index.html','./pratica.html','./manifest.webmanifest',
  './src/android-bridge.js','./src/theme.css','./src/practice.css','./src/model.js','./src/store.js',
- './src/app.js','./src/backup.js','./src/cafe.js','./src/blue.css','./src/copy.js','./src/nav.js','./src/sync.js','./src/offline.js','./src/practice.js',
+ './src/app.js','./src/backup.js','./src/cafe.js','./src/blue.css','./src/copy.js','./src/nav.js','./src/sync.js','./src/offline.js','./src/practice.js','./src/writing-controls.js','./src/writing-studio.js','./src/writing-studio.css','./src/writing-vocabulary.js',
  './data/catalog-v258.json','./jlpt-niveis-v111.json','./kanji-dados.js','./tracos.js','./icons/neko-192.png','./icons/neko-512.png','./icons/neko-maskable-512.png'
 ];
 const coreUrls=new Set(CORE.map(p=>new URL(p,ROOT).href));
